@@ -1,5 +1,5 @@
 {
-  "generirano": "2026-11-04T18:30:24+00:00",
+  "generirano": "2026-12-10T15:05:26+00:00",
   "verzija_formata": 1,
   "teme": {
     "ljudi": "People",
@@ -230,7 +230,7 @@
   },
   "napomene": [
     "Boundaries are simplified for display (counties ~400 m, municipalities ~80 m).",
-    "EU projects are assigned to cities and municipalities by project coordinates, and to counties by the county named in the source."
+    "EU projects are assigned to the city or municipality and the county named in the source."
   ],
   "tipologija": {
     "naziv": "Type of city or municipality",
