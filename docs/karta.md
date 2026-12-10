@@ -48,7 +48,7 @@ Redom odozdo prema gore:
 | Podloga Outdoors (kopno, more, reljef, ceste) | Mapbox | uvijek |
 | Županije (`zupanije-fill`, rub, isticanje) | `zupanije.geojson` | obojane na razini države; na razini županije samo ako tema nema pokazatelj za gradove |
 | Gradovi i općine (`jls-fill`, rub, isticanje, odabrani) | `jls/<šifra>.geojson` | u otvorenoj županiji; odabrani grad ima tamni rub i bijeli halo, ostali su izblijeđeni |
-| EU projekti (`eu-projekti-krugovi`) | `tocke/eu-projekti.geojson` | kad je uključen gumb „EU projekti”; površina kruga prema iznosu iz EU |
+| EU projekti (`eu-projekti-krugovi`) | `eu-projekti-jls.json` | kad je uključen gumb „EU projekti”; površina kruga prema iznosu iz EU |
 | Satelit (`grad-satelit`) i zone, četvrti | Mapbox satelit, `gradovi/` | u gradskom prikazu Zagreba i Rijeke |
 | Nazivi iz podloge | Mapbox | izvan Hrvatske skriveni (`labels.js`, osim imena država) |
 | Svemir (`svemir-maska`) i sjaj (`svemir-sjaj`) | `svemir.geojson` | nakon uvodnog leta; sve izvan hrvatskog kopna postaje zvjezdano nebo |
@@ -105,7 +105,7 @@ blago se pojavi (1,5 s). Rubovi rupa u maski dobivaju plavi sjaj.
 | `zupanije.geojson` | na startu |
 | `svemir.geojson` | na startu |
 | `jls/<šifra županije>.geojson` | kad se otvori županija |
-| `tocke/eu-projekti.geojson` (~3,6 MB) | prvi put kad se uključi „EU projekti” |
+| `eu-projekti-jls.json` (~80 KB gzipano) | prvi put kad se uključi „EU projekti” |
 | `gradovi/<grad>/…` | prvi put kad se uključi filtar u gradskom prikazu |
 
 Brojke za boje karta ne čita sama: dolaze iz `meta.json`, `zupanije.json` i `jls.json`
