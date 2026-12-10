@@ -5,6 +5,7 @@
   // the comparison with similar cities and municipalities.
   import { onDestroy } from 'svelte';
   import { BarController, BarElement, CategoryScale, Chart, LinearScale, Tooltip } from 'chart.js';
+  import { ANIMACIJA_GRAFA } from './animacijaGrafa.js';
 
   Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -35,9 +36,6 @@
   // Current rows and selection, for the click, tooltip and tick callbacks.
   let trenutni = [];
   let indeks = -1;
-
-  const smanjenoKretanje =
-    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   $effect(() => {
     if (!canvas) return;
@@ -72,7 +70,7 @@
     return {
       indexAxis: 'y',
       maintainAspectRatio: false,
-      animation: smanjenoKretanje ? false : { duration: 250 },
+      animation: ANIMACIJA_GRAFA,
       onClick: (_event, elements) => {
         const red = elements.length ? trenutni[elements[0].index] : null;
         if (red) onodaberi(red);
