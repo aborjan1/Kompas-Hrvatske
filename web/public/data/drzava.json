@@ -1,5 +1,5 @@
 {
-  "generirano": "2026-11-04T18:30:24+00:00",
+  "generirano": "2026-12-10T16:11:43+00:00",
   "sifra": "HR",
   "naziv": "Republika Hrvatska",
   "vrsta": "drzava",
@@ -10,6 +10,7 @@
     "promjena_stanovnistva": -0.1,
     "gustoca_naseljenosti": 68.41,
     "prosjecna_starost": 44.3,
+    "prirodni_prirast": -17528,
     "prosjecna_neto_placa": 1449,
     "zaposleni": 1601107,
     "stopa_nezaposlenosti": 3.4,
@@ -41,6 +42,7 @@
     "nabava_bez_objave": 4.15
   },
   "po_stanovniku": {
+    "prirodni_prirast": -4.53,
     "zaposleni": 413.53,
     "neto_dohodak": 9708.3,
     "bdp": 20451.81,

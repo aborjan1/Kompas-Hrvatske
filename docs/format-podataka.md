@@ -119,6 +119,7 @@ može dugo čuvati, a brojke se mijenjaju pri svakom pokretanju obrade.
 | `promjena_stanovnistva` | ljudi | % | — | država, županija | 2021.→2025. |
 | `gustoca_naseljenosti` | ljudi | st./km² | — | država, županija | 2021. |
 | `prosjecna_starost` | ljudi | godina | — | država, županija, JLS | 2021. |
+| `prirodni_prirast` | ljudi | osoba | na 1.000 st. | država, županija, JLS | 2025. |
 | `prosjecna_neto_placa` | ljudi | EUR | — | država, županija | 2025. |
 | `zaposleni` | ljudi | osoba | na 1.000 st. | država, županija | 2024. |
 | `stopa_nezaposlenosti` | ljudi | % | — | država, županija | IX. 2026. |

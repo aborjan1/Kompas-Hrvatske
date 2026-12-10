@@ -190,6 +190,7 @@ korisnika je u `web/public/data/meta.json`.
 | Promjena broja stanovnika (`promjena_stanovnistva`) | Ljudi | % | D, Ž | 2021.→2025. | `dzs-procjena-stanovnistva` |
 | Gustoća naseljenosti (`gustoca_naseljenosti`) | Ljudi | st./km² | D, Ž | 2021. | `dzs-popis2021` |
 | Prosječna starost (`prosjecna_starost`) | Ljudi | godina | D, Ž, G | 2021. | `dzs-popis2021` |
+| Prirodni prirast (`prirodni_prirast`) | Ljudi | osoba | D, Ž, G | 2025. | `dzs-prirodno-kretanje` |
 | Prosječna neto plaća (`prosjecna_neto_placa`) | Ljudi | EUR | D, Ž | 2025. | `dzs-place` |
 | Zaposleni (`zaposleni`) | Ljudi | osoba | D, Ž | 2024. | `dzs-place` |
 | Stopa registrirane nezaposlenosti (`stopa_nezaposlenosti`) | Ljudi | % | D, Ž | IX. 2026. | `dzs-place` |
@@ -539,7 +540,7 @@ Korisne opcije: `download.py --samo <id>` (jedan skup), `--ponovno` (ponovno pre
 | #8 | Provjera stupaca, razine i godine | ✔ [provjera-skupova.md](provjera-skupova.md) |
 | #9 | Šifrarnik i usklađivanje naziva | ✔ |
 | #10 | Spajanje skupova po šifri | ✔ |
-| #11 | Izvedeni pokazatelji | ✔ 37 pokazatelja, rangovi, slična područja, vremenski nizovi |
+| #11 | Izvedeni pokazatelji | ✔ 38 pokazatelja, rangovi, slična područja, vremenski nizovi |
 | #12 | Granice u WGS84 | ✔ službene DGU granice |
 | #13 | Izvoz i provjere 21/556 | ✔ |
 | #14 | Poslovne zone, EU točke, porezne stope | ✔ (poslovne zone samo za Zagreb: nacionalni izvor AIK-a je ugašen) |

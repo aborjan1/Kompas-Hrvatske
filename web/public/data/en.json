@@ -1,5 +1,5 @@
 {
-  "generirano": "2026-12-10T15:05:26+00:00",
+  "generirano": "2026-12-10T16:11:43+00:00",
   "verzija_formata": 1,
   "teme": {
     "ljudi": "People",
@@ -35,6 +35,12 @@
       "naziv": "Average age",
       "objasnjenje": "Average age of all residents. A higher number means an older community, with more pensioners and fewer children.",
       "godina": "2021"
+    },
+    "prirodni_prirast": {
+      "naziv": "Natural increase",
+      "objasnjenje": "How many more or fewer children were born than people died in the year. A minus means the population is falling naturally, regardless of people moving in or out.",
+      "napomena": "Live births minus deaths in the year, by place of residence (DZS, natural change in population). Per 1,000 residents is calculated from the 2021 Census, so it differs slightly from the DZS rate, which uses the mid-year estimate.",
+      "godina": "2025"
     },
     "prosjecna_neto_placa": {
       "naziv": "Average net salary",

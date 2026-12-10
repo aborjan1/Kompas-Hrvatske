@@ -13,6 +13,7 @@ s područjem). BDP je naknadno uzet iz PDF priopćenja DZS-a (vidi dolje).
 | `sifrarnik-jls` | `…opcine_gradovi_RH.xls` | JLS | – | šifrarnik: 556 JLS i njihove županije |
 | `dzs-popis2021` | `…po_gradovima_opcinama.xlsx`, tab. 6. | država, županija, JLS | 2021. | stanovništvo, prosječna starost |
 | `dzs-popis2021` | `…zbirni_pregledi.xlsx`, tab. 1. | država, županija | 2021. | površina → gustoća naseljenosti |
+| `dzs-prirodno-kretanje` | priopćenje STAN-2026-1-1, `…tablice-hr.xlsx`, list T3 | država, županija, **JLS** | 2025. | prirodni prirast (živorođeni − umrli) |
 | `dzs-place` | `…pregled-po-zupanijama.xlsx`, 9.4.9. NKD 2025. | država, županija | 2025. | prosječna neto plaća |
 | `dzs-place` | isto, 9.4.8. | država, županija | 2024. | zaposleni |
 | `dzs-place` | isto, 9.4.14. | država, županija | rujan 2026. (zadnji objavljeni mjesec) | stopa registrirane nezaposlenosti |
@@ -67,7 +68,7 @@ Sva tri skupa su u `sources.csv` označena s `aktivno = ne`.
 | Skup | Stanje |
 | --- | --- |
 | `pu-porezne-stope-jls` | ✔ Koristi se. Tablice imaju **službenu šifru JLS**, pa se spajaju izravno (556/556). Niža stopa 15–23 %, viša 25–33 %. Porez na potrošnju i nekretnine: kod raspona („3,00 do 5,00”) uzima se najviši iznos. Paušalni porez je po naseljima, pa se zasad ne koristi. |
-| `dzs-gradovi-opcine` | Preuzeto; samo 128 gradova (bez općina). Kandidat za procjenu stanovništva i prirodno kretanje. |
+| `dzs-gradovi-opcine` | Preuzeto; samo 128 gradova (bez općina). Novije izdanje od onog na Portalu (zadnja izmjena 2. 3. 2023.) nismo našli (10. 12. 2026.). Prirodno kretanje za svih 556 gradova i općina dolazi iz `dzs-prirodno-kretanje`, pa se ovaj skup ne koristi. |
 | `turisticki-objekti` | Preuzeto; samo zbirni podaci iz 2019., bez adresa. Ne koristi se. |
 | `komunalni-projekti` | **Neispravan**: datoteke su na staroj domeni www.mgipu.hr, koja prekida vezu. |
 
@@ -132,6 +133,14 @@ Stanje: 29. 10. 2026. Izvor: Ministarstvo financija, [Financijski izvještaji JL
 - **Zbrojeve računamo sami** iz pojedinačnih proračuna. Za prihode i rashode poklapaju se sa zbirnim listovima Ministarstva za svih 20 županija i državu (provjera u `build.py`).
 - **Greška u izvoru:** u zbirnom listu za cijelu Hrvatsku rashodi po funkcijama za 2025. iznose 0,79 mlrd. EUR, a zbroj jedinica 5,84 mlrd. EUR (npr. „Opće javne usluge” 261 mil. umjesto 1.200 mil.). Za ranije godine zbirni list je ispravan. Obrada koristi zbroj jedinica i ispisuje upozorenje.
 - Rashodi po funkcijama (RAS-funkcijski) ne uključuju prijenose drugim proračunima, pa je njihov zbroj oko 9 % manji od rashoda iz PR-RAS-a.
+
+## Prirodno kretanje i nezaposlenost po gradovima i općinama (#147)
+
+Provjereno 10. 12. 2026.:
+
+- **DZS, prirodno kretanje** (`dzs-prirodno-kretanje`, [priopćenje STAN-2026-1-1](https://podaci.dzs.hr/media/4vwbzvld/stan-2026-1-1-prirodno-kretanje-stanovništva-republike-hrvatske-u-2025.pdf), objavljeno 17. 7. 2026.): list T3 ima živorođene, umrle i prirodni prirast u 2025. za državu, 21 županiju i **svih 556 gradova i općina**. Spojeno 556/556 po nazivu unutar županije. Provjere u čitaču: prirast = živorođeni − umrli u svakom retku, a zbroj gradova i općina = županija. Grad Zagreb je zadnji redak i ujedno županija i grad. Redak županije prepoznaje se po retku „Gradovi” iza njega, jer se Varaždin, Bjelovar i Vukovar inače zamijene sa županijom. Novo izdanje izlazi svake godine u srpnju, s novom poveznicom.
+- **DZS, migracije** (priopćenje STAN-2026-2-1): samo država i županije, bez gradova i općina. Ne koristi se.
+- **HZZ, registrirani nezaposleni**: [Statistika on-line](https://statistika.hzz.hr/Statistika.aspx?tipIzvjestaja=1) ima obilježje „Općina - grad stanovanja”, dakle i razinu grada ili općine, mjesečno od 2004. Podaci su samo u interaktivnom alatu (izvoz XLS, PDF, HTML), bez stalne poveznice za preuzimanje, a stranica navodi „Sva prava pridržana”, bez otvorene dozvole. Na data.gov.hr HZZ nema nezaposlene po gradu ili općini. Zato se ne koristi; za otvoreni skup i dozvolu treba pisati na hzz@hzz.hr. `stopa_nezaposlenosti` ostaje po županijama (`dzs-place`).
 
 ## Procjena stanovništva
 

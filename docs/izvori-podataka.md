@@ -2,13 +2,13 @@
 
 Ova datoteka nastaje automatski iz `data/sources.csv` (`python pipeline/popis_izvora.py`). Ne uređuj je ručno.
 
-Broj skupova: **75**. Skripta `pipeline/download.py` preuzima njih **45**, a ostali se preuzimaju ručno, koriste kao servis izravno na karti ili traže API registraciju.
+Broj skupova: **76**. Skripta `pipeline/download.py` preuzima njih **46**, a ostali se preuzimaju ručno, koriste kao servis izravno na karti ili traže API registraciju.
 
 Mapa u koju se skup sprema je `data/raw/<id>/`.
 
 ## Korišteni skupovi
 
-Obrada (`pipeline/build.py`) koristi **45** skupova: **35** s Portala otvorenih podataka i **10** dopunskih izvora tijela javne vlasti. Sve ih preuzima `python pipeline/download.py`.
+Obrada (`pipeline/build.py`) koristi **46** skupova: **35** s Portala otvorenih podataka i **11** dopunskih izvora tijela javne vlasti. Sve ih preuzima `python pipeline/download.py`.
 
 **Kako navoditi izvor.** Za skupove pod Otvorenom dozvolom navodi se izdavatelj, naziv skupa, datum preuzimanja i poveznica na [Otvorenu dozvolu](https://data.gov.hr/otvorena-dozvola). Za skupove bez navedene dozvole (npr. dio skupova DZS-a) navodi se samo izvor uz napomenu da su javno objavljeni na Portalu (prema odgovoru organizatora datathona, 29. 10. 2026.).
 
@@ -60,6 +60,7 @@ Pravila datathona dopuštaju dopunu podacima iz drugih javno dostupnih izvora ti
 | --- | --- | --- | --- | --- |
 | [Bruto domaći proizvod za Republiku Hrvatsku, HR_NUTS 2021. – HR NUTS 2 i županije u 2023. (priopćenje NR-2026-2-1)](https://podaci.dzs.hr/media/mmwmg1dv/nr-2026-2-1-bruto-domaći-proizvod-za-republiku-hrvatsku-hr_nuts-2021-hr-nuts-2-i-županije-u-2023.pdf) | Državni zavod za statistiku | Nije navedena (podaci.dzs.hr) | 2026-10-27 | `dzs-bdp-regije` |
 | [Procjena stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-3-1)](https://podaci.dzs.hr/media/ae2kgoad/stan-2026-3-1-procjena-stanovništva-republike-hrvatske-u-2025.pdf) | Državni zavod za statistiku | Nije navedena (podaci.dzs.hr) | 2026-10-29 | `dzs-procjena-stanovnistva` |
+| [Prirodno kretanje stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-1-1)](https://podaci.dzs.hr/media/1s4avrus/stan-2026-1-1_tablice-hr.xlsx) | Državni zavod za statistiku | Nije navedena (podaci.dzs.hr) | – | `dzs-prirodno-kretanje` |
 | [Popis operacija – Program Konkurentnost i kohezija 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-PKK-30.9.2026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | Nije navedena (eufondovi.gov.hr) | 2026-10-28 | `eu-pkk-2021-2027` |
 | [Popis operacija – Integrirani teritorijalni program 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-ITP-30.9.2026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | Nije navedena (eufondovi.gov.hr) | 2026-10-28 | `eu-itp-2021-2027` |
 | [Popis operacija – Program Učinkoviti ljudski potencijali 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-u-okviru-PULJP-2021.-2027-final-table_30092026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | Nije navedena (eufondovi.gov.hr) | 2026-10-28 | `eu-uljp-2021-2027` |
@@ -127,6 +128,7 @@ Uključuje i skupove koji su pregledani, ali se ne koriste, te neispravne izvore
 
 | id (mapa) | Skup | Izdavatelj | Formati | Način | Issue | Napomena |
 | --- | --- | --- | --- | --- | --- | --- |
+| `dzs-prirodno-kretanje` | [Prirodno kretanje stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-1-1)](https://podaci.dzs.hr/media/1s4avrus/stan-2026-1-1_tablice-hr.xlsx) | Državni zavod za statistiku | XLSX | skripta (izravna poveznica) | #147 | Dopunski izvor (podaci.dzs.hr): živorođeni, umrli i prirodni prirast po županijama i za svih 556 gradova i općina (list T3). Novo izdanje svake godine u srpnju. |
 | `dzs-gradovi-opcine` | [Statistika u nizu:  Gradovi i općine u statistici](https://data.gov.hr/ckan/dataset/statistika-u-nizu-gradovi-u-statistici) | Državni zavod za statistiku | XLSX | skripta | #7 | Samo 128 gradova (bez općina): procjena stanovništva, prirodno kretanje, migracije; kandidat za kasnije. Pregledano, ne koristi se (preuzimanje: --samo dzs-gradovi-opcine). |
 | `pu-porezne-stope-jls` | [Usporedba poreznih stopa prema odlukama jedinica lokalne samouprave u Republici Hrvatskoj](https://data.gov.hr/ckan/dataset/https-porezna-uprava-gov-hr-hr-odluke-jls-4009) | Porezna uprava | XLSX | skripta | #14 | Spaja se po službenoj šifri JLS. Stope poreza na dohodak, porez na potrošnju i na nekretnine; paušalni porez (po naseljima) zasad se ne koristi. |
 | `mfin-lokalni-proracuni` | [Financijski izvještaji JLP(R)S: PR-RAS i RAS-funkcijski 2019.–2025. (EUR)](https://mfin.gov.hr/UserDocsImages//dokumenti/o-ministarstvu/lokalna-samouprava/financijski-izvjestaji-jlp-r-s//Lokalci%20FINALI%202019%202024%20EURO.zip) | Ministarstvo financija | XLSX (ZIP) | skripta (izravna poveznica) | #10 | Izvan data.gov.hr: mfin.gov.hr › Lokalna samouprava › Financijski izvještaji JLP(R)S. Prihodi i rashodi svih gradova, općina i županija. |

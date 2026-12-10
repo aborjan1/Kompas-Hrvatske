@@ -54,6 +54,14 @@ POKAZATELJI: dict[str, dict[str, str]] = {
         "napomena": "Change of the mid-year estimate compared with mid-2021 (migration, births "
         "and deaths).",
     },
+    "prirodni_prirast": {
+        "naziv": "Natural increase",
+        "objasnjenje": "How many more or fewer children were born than people died in the year. "
+        "A minus means the population is falling naturally, regardless of people moving in or out.",
+        "napomena": "Live births minus deaths in the year, by place of residence (DZS, natural "
+        "change in population). Per 1,000 residents is calculated from the 2021 Census, so it "
+        "differs slightly from the DZS rate, which uses the mid-year estimate.",
+    },
     "gustoca_naseljenosti": {
         "naziv": "Population density",
         "objasnjenje": "How many people live on one square kilometre on average. A high number "

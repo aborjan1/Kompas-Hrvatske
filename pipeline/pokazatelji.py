@@ -101,6 +101,20 @@ POKAZATELJI: dict[str, dict] = {
         "objasnjenje": "Prosječna dob svih stanovnika. Veći broj znači stariju sredinu, s više "
         "umirovljenika i manje djece.",
     },
+    "prirodni_prirast": {
+        "naziv": "Prirodni prirast",
+        "tema": "ljudi",
+        "jedinica": "osoba",
+        "decimale": 0,
+        "po_stanovniku": _NA_1000,
+        "razine": ["drzava", "zupanija", "jls"],
+        "izvor": "dzs-prirodno-kretanje",
+        "napomena": "Broj živorođenih minus broj umrlih u godini, prema prebivalištu (DZS, "
+        "prirodno kretanje stanovništva). Na 1.000 stanovnika računa se iz Popisa 2021., pa se "
+        "malo razlikuje od DZS-ove stope, koja koristi procjenu sredinom godine.",
+        "objasnjenje": "Koliko se djece rodilo više ili manje nego što je ljudi umrlo u godini. "
+        "Minus znači da broj stanovnika prirodnim putem pada, bez obzira na doseljene i odseljene.",
+    },
     "prosjecna_neto_placa": {
         "naziv": "Prosječna neto plaća",
         "tema": "ljudi",

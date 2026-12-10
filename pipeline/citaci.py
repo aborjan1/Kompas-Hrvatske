@@ -127,6 +127,74 @@ def popis_kontingenti() -> pd.DataFrame:
     return pd.DataFrame(redovi)
 
 
+def prirodno_kretanje() -> tuple[pd.DataFrame, str]:
+    """Prirodni prirast (živorođeni − umrli) za državu, županije, gradove i općine.
+
+    DZS, priopćenje „Prirodno kretanje stanovništva Republike Hrvatske u <godina>.”
+    (dzs-prirodno-kretanje), list T3: redak Republike Hrvatske, pa za svaku županiju redak
+    zbroja, „Gradovi”, gradovi, „Općine”, općine. Grad Zagreb je zadnji redak i ujedno
+    županija i grad. „-” znači 0. Redak županije prepoznaje se po tome što iza njega dolazi
+    „Gradovi”, a ne po nazivu, jer sifra_zupanije prepoznaje i Varaždin, Bjelovar i Vukovar.
+
+    Stupci: razina (drzava|zupanija|jls), zupanija, naziv, kljuc, zivorodeni, umrli,
+    prirodni_prirast. Vraća i godinu podataka (iz naslova lista).
+    """
+    t = excel(nadji("dzs-prirodno-kretanje", ".xlsx"), "T3")
+    zag = red_s(t, "Županija")
+    if not (
+        t.iloc[zag, 1].strip().startswith("Živorođeni")
+        and t.iloc[zag, 3].strip().startswith("Umrli")
+        and t.iloc[zag, 6].strip().startswith("Prirodni prirast")
+    ):
+        raise ValueError("Prirodno kretanje, T3: stupci nisu na očekivanim mjestima")
+    godina = _godina(t.iloc[zag - 2 : zag, 0].str.cat(sep=" "))
+
+    nazivi = [str(v).strip() for v in t[0]]
+    sljedeci = {}  # indeks retka → naziv sljedećeg nepraznog retka
+    zadnji = ""
+    for i in range(len(nazivi) - 1, zag, -1):
+        sljedeci[i] = zadnji
+        if nazivi[i]:
+            zadnji = nazivi[i]
+
+    redovi, zupanija = [], None
+    for i in range(zag + 1, len(t)):
+        naziv = nazivi[i]
+        if not naziv or naziv in ("Gradovi", "Općine"):
+            continue
+        r = t.iloc[i]
+        vrijednosti = {
+            "zivorodeni": broj(r[1]) or 0.0,
+            "umrli": broj(r[3]) or 0.0,
+            "prirodni_prirast": broj(r[6]) or 0.0,
+        }
+        if naziv == "Republika Hrvatska":
+            redovi.append({"razina": "drzava", "zupanija": "HR", "naziv": naziv, **vrijednosti})
+        elif naziv == "Grad Zagreb":
+            for razina in ("zupanija", "jls"):
+                redovi.append({"razina": razina, "zupanija": "21", "naziv": naziv, **vrijednosti})
+        elif sljedeci[i] == "Gradovi":
+            zupanija = sifra_zupanije(naziv)
+            if not zupanija:
+                raise ValueError(f"Prirodno kretanje, T3: nepoznata županija {naziv!r}")
+            redovi.append(
+                {"razina": "zupanija", "zupanija": zupanija, "naziv": naziv, **vrijednosti}
+            )
+        else:
+            redovi.append({"razina": "jls", "zupanija": zupanija, "naziv": naziv, **vrijednosti})
+
+    df = pd.DataFrame(redovi)
+    df["kljuc"] = df["naziv"].map(kljuc)
+    # Provjera izvora: prirast = živorođeni − umrli, a gradovi i općine zbrajaju se u županiju.
+    if (df["zivorodeni"] - df["umrli"] != df["prirodni_prirast"]).any():
+        raise ValueError("Prirodno kretanje: prirodni prirast ≠ živorođeni − umrli")
+    jls = df[df.razina == "jls"].groupby("zupanija")["prirodni_prirast"].sum()
+    zup = df[df.razina == "zupanija"].set_index("zupanija")["prirodni_prirast"]
+    if len(zup) != 21 or not jls.reindex(zup.index).eq(zup).all():
+        raise ValueError("Prirodno kretanje: zbroj gradova i općina ≠ županija")
+    return df, godina
+
+
 def popis_povrsina() -> pd.DataFrame:
     """Zbirni pregledi, tablica 1.: površina županija (km²). Stupci: zupanija, povrsina_km2."""
     t = excel(nadji("dzs-popis2021", "zbirni_pregledi"), "1.")

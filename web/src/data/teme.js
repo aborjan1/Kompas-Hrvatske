@@ -15,6 +15,7 @@ import { engleski } from '../jezik.js';
 export const JEDNOSTAVNI_NAZIVI = {
   stanovnistvo: 'Broj stanovnika',
   prosjecna_starost: 'Prosječna dob stanovnika',
+  prirodni_prirast: 'Rođeni minus umrli',
   prosjecna_neto_placa: 'Prosječna plaća (na ruke)',
   stopa_nezaposlenosti: 'Nezaposlenost',
   neto_dohodak: 'Ukupna primanja stanovnika',
@@ -45,6 +46,7 @@ export const JEDNOSTAVNI_NAZIVI = {
 export const JEDNOSTAVNI_NAZIVI_EN = {
   stanovnistvo: 'Population',
   prosjecna_starost: 'Average age of residents',
+  prirodni_prirast: 'Births minus deaths',
   prosjecna_neto_placa: 'Average salary (take-home)',
   stopa_nezaposlenosti: 'Unemployment',
   neto_dohodak: 'Total income of residents',
@@ -105,7 +107,7 @@ export const TEME_POKAZATELJI = {
     panel: {
       drzava: ['stanovnistvo', 'prosjecna_neto_placa', 'stopa_nezaposlenosti', 'neto_dohodak'],
       zupanija: ['stanovnistvo', 'prosjecna_neto_placa', 'stopa_nezaposlenosti', 'neto_dohodak'],
-      jls: ['stanovnistvo', 'prosjecna_starost', 'neto_dohodak'],
+      jls: ['stanovnistvo', 'prosjecna_starost', 'prirodni_prirast', 'neto_dohodak'],
     },
   },
   novac: {
