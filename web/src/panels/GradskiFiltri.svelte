@@ -51,7 +51,7 @@
     border: 1px solid var(--boja);
     border-radius: 999px;
     background: transparent;
-    color: var(--boja);
+    color: var(--kh-tekst);
     font: inherit;
     font-size: 13px;
     cursor: pointer;
