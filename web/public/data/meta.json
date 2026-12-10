@@ -1,11 +1,11 @@
 {
   "verzija_formata": 1,
-  "generirano": "2026-11-04T18:30:24+00:00",
+  "generirano": "2026-12-10T15:05:26+00:00",
   "probni_podaci": false,
   "probne_granice": false,
   "napomene": [
     "Granice su pojednostavljene za prikaz (županije ~400 m, općine ~80 m).",
-    "EU projekti po gradovima i općinama raspoređeni su prema koordinatama projekta, a po županijama prema županiji navedenoj u izvoru."
+    "EU projekti raspoređeni su po gradu ili općini i po županiji navedenima u izvoru."
   ],
   "teme": {
     "ljudi": "Ljudi",

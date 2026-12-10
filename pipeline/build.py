@@ -214,21 +214,60 @@ def uskladi_po_zupanijama(izvor: pd.DataFrame, cilj: pd.DataFrame) -> pd.Series:
     return novi
 
 
-def eu_po_jls(poligoni: gpd.GeoDataFrame | None) -> pd.DataFrame | None:
-    """EU projekti raspoređeni po gradovima/općinama prema koordinatama projekta."""
-    if poligoni is None:
-        return None
-    eu, _ = citaci.eu_opkk()
-    eu = eu.dropna(subset=["lon", "lat"])
+def eu_jls_po_mjestu(eu: pd.DataFrame, poligoni: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Grad ili općina svakog EU projekta prema stupcima mjesto i zupanija iz izvora.
+
+    Izvor daje koordinate po mjestu, a ne po projektu: neke pokazuju na susjedno mjesto ili
+    mjesto istog imena (npr. Nedelišće → Čakovec), a neke su u Sloveniji. Zato se grad ili
+    općina određuje po nazivu, kao kod EU 2021.–2027. (eu_2127_po_jls), a točka koja ne leži
+    u tom gradu ili općini premješta se na representative_point() njegova poligona. Ako se
+    naziv ne može spojiti, ostaje grad ili općina u kojoj leži točka.
+
+    eu: stupci mjesto, zupanija, lon, lat. poligoni: sifra, naziv, zupanija, geometry.
+    Vraća kopiju eu sa stupcima jls, lon, lat (premještene točke) i premjestena.
+    """
+    eu = eu.copy()
+    jls = poligoni[["sifra", "zupanija"]].assign(kljuc=poligoni["naziv"].map(kljuc))
+    sifre = jls.set_index(["zupanija", "kljuc"])["sifra"]
+    if not sifre.index.is_unique:
+        raise SystemExit("EU projekti: dva grada ili općine istog naziva u istoj županiji")
+    eu["kljuc"] = eu["mjesto"].fillna("").str.replace(r"\s*\(.*\)", "", regex=True).map(kljuc)
+    eu["kljuc"] = uskladi_po_zupanijama(eu, jls)
+    parovi = zip(eu["zupanija"], eu["kljuc"], strict=True)
+    eu["jls"] = [sifre.get(par) for par in parovi]
+
     tocke = gpd.GeoDataFrame(eu, geometry=gpd.points_from_xy(eu.lon, eu.lat), crs=4326)
     sp = gpd.sjoin(
         tocke,
-        poligoni[["sifra", "geometry"]].rename(columns={"sifra": "jls"}),
+        poligoni[["sifra", "geometry"]].rename(columns={"sifra": "jls_tocke"}),
         how="left",
         predicate="within",
     )
-    sp = sp[~sp.index.duplicated()]
-    return sp
+    eu["jls_tocke"] = sp[~sp.index.duplicated()]["jls_tocke"]
+
+    bez_naziva = eu["jls"].isna()
+    if bez_naziva.any():
+        print(
+            f"  UPOZORENJE: {bez_naziva.sum()} EU projekata bez prepoznatog grada ili općine iz "
+            "izvora, ostaju u gradu ili općini točke: "
+            + ", ".join(sorted(set(eu.loc[bez_naziva, "mjesto"].fillna("?")))[:8])
+        )
+        eu.loc[bez_naziva, "jls"] = eu.loc[bez_naziva, "jls_tocke"]
+
+    eu["premjestena"] = eu["jls"].notna() & (eu["jls"] != eu["jls_tocke"])
+    sredista = poligoni.set_index("sifra").geometry.representative_point()
+    prem = eu["premjestena"]
+    eu.loc[prem, "lon"] = eu.loc[prem, "jls"].map(sredista.x)
+    eu.loc[prem, "lat"] = eu.loc[prem, "jls"].map(sredista.y)
+    return eu.drop(columns=["kljuc", "jls_tocke"])
+
+
+def eu_po_jls(poligoni: gpd.GeoDataFrame | None) -> pd.DataFrame | None:
+    """EU projekti 2014.–2020. raspoređeni po gradovima i općinama (eu_jls_po_mjestu)."""
+    if poligoni is None:
+        return None
+    eu, _ = citaci.eu_opkk()
+    return eu_jls_po_mjestu(eu.dropna(subset=["lon", "lat"]), poligoni)
 
 
 def gradovi_i_opcine(
@@ -273,8 +312,12 @@ def gradovi_i_opcine(
         po = eu_jls.groupby("jls")["esif_eur"].agg(["sum", "count"])
         jls["eu_ugovoreno"] = jls["sifra"].map(po["sum"]).fillna(0)
         jls["eu_projekti"] = jls["sifra"].map(po["count"]).fillna(0)
-        izvan = eu_jls["jls"].isna().sum()
-        opis += f", EU projekti ({izvan} točaka izvan granica JLS, npr. na moru)"
+        premjesteno = int(eu_jls["premjestena"].sum())
+        bez = int(eu_jls["jls"].isna().sum())
+        opis += (
+            f", EU projekti po gradu ili općini iz izvora ({premjesteno} točaka premješteno "
+            f"u svoj grad ili općinu, {bez} bez grada ili općine)"
+        )
     print(f"  {len(jls)} gradova i općina: {opis}")
     return jls
 
@@ -313,12 +356,14 @@ def ponderirane_stope(t: pd.DataFrame, jls: pd.DataFrame) -> None:
 
 def eu_tocke(eu_jls: pd.DataFrame | None = None) -> dict:
     eu, presjek = citaci.eu_opkk()
-    if eu_jls is not None:
-        eu["jls"] = eu_jls["jls"].reindex(eu.index)
-    else:
-        eu["jls"] = None
     x0, y0, x1, y1 = BBOX
     u_hr = eu["lon"].between(x0, x1) & eu["lat"].between(y0, y1)
+    if eu_jls is not None:
+        # grad ili općina iz izvora; točka premještena u njega ako je bila izvan (eu_po_jls)
+        eu["jls"] = eu_jls["jls"].reindex(eu.index)
+        eu.loc[eu_jls.index, ["lon", "lat"]] = eu_jls[["lon", "lat"]]
+    else:
+        eu["jls"] = None
     print(f"  {u_hr.sum()} od {len(eu)} EU projekata ima ispravne koordinate")
     znacajke = []
     for _, r in eu[u_hr].iterrows():
@@ -595,8 +640,7 @@ def main() -> None:
         "napomene": (
             [
                 "Granice su pojednostavljene za prikaz (županije ~400 m, općine ~80 m).",
-                "EU projekti po gradovima i općinama raspoređeni su prema koordinatama "
-                "projekta, a po županijama prema županiji navedenoj u izvoru.",
+                "EU projekti raspoređeni su po gradu ili općini i po županiji navedenima u izvoru.",
             ]
             if dgu
             else [
