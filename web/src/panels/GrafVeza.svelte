@@ -40,9 +40,8 @@
         ...d,
         x: SREDINA + 78 * Math.cos(kut),
         y: SREDINA + 78 * Math.sin(kut),
-        r: 6 + 12 * Math.sqrt((d.udio ?? 0) / najveciUdio),
+        r: 10 + 9 * Math.sqrt((d.udio ?? 0) / najveciUdio),
         kut,
-        kratko: d.naziv.length > 20 ? `${d.naziv.slice(0, 19)}…` : d.naziv,
       };
     });
     /** @type {Map<string, { x: number, y: number, naziv: string }>} */
@@ -90,7 +89,7 @@
           ? t('Najveći dobavljači i drugi gradovi i općine s kojima isti dobavljači imaju ugovore.', 'The largest suppliers, and other cities and municipalities that have contracts with the same suppliers.')
           : t('Najveći dobavljači i gradovi i općine s kojima isti dobavljači imaju ugovore.', 'The largest suppliers, and the cities and municipalities that have contracts with them.')}
       </p>
-      <svg viewBox="0 0 300 300" class="mreza" aria-hidden="true">
+      <svg viewBox="12 12 276 276" class="mreza" aria-hidden="true">
         {#each prikaz.linije as l, i (i)}
           <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} class="veza-van" />
         {/each}
@@ -100,22 +99,23 @@
         {#each prikaz.vanjski as o (o.naziv)}
           <circle cx={o.x} cy={o.y} r="3.5" class="vanjski"><title>{o.naziv}</title></circle>
         {/each}
-        {#each prikaz.cvorovi as c (c.naziv)}
+        {#each prikaz.cvorovi as c, i (c.naziv)}
           <circle cx={c.x} cy={c.y} r={c.r} fill={prikaz.svijetla} stroke={prikaz.boja} stroke-width="1.5">
             <title>{c.naziv}: {c.tekst}</title>
           </circle>
-          <text
-            x={c.x}
-            y={c.y + (Math.sin(c.kut) >= 0 ? c.r + 10 : -c.r - 4)}
-            text-anchor="middle"
-            class="oznaka">{c.kratko}</text
-          >
+          <text x={c.x} y={c.y} text-anchor="middle" dominant-baseline="central" class="oznaka">{i + 1}</text>
         {/each}
         <circle cx={SREDINA} cy={SREDINA} r="20" fill={prikaz.boja} />
-        <text x={SREDINA} y={SREDINA + 3.5} text-anchor="middle" class="sredina"
-          >{prikaz.naziv.length > 9 ? `${prikaz.naziv.slice(0, 8)}…` : prikaz.naziv}</text
-        >
       </svg>
+      <p class="tumac" aria-hidden="true">
+        {t('U sredini:', 'In the middle:')} <strong>{prikaz.naziv}</strong>.
+        {t('Brojevi: dobavljači s popisa ispod.', 'Numbers: the suppliers listed below.')}
+        {#if prikaz.vanjski.length}
+          {prikaz.jls
+            ? t('Mali krugovi: drugi gradovi i općine.', 'Small circles: other cities and municipalities.')
+            : t('Mali krugovi: gradovi i općine.', 'Small circles: cities and municipalities.')}
+        {/if}
+      </p>
 
       <ol class="popis">
         {#each prikaz.dobavljaci as d (d.naziv)}
@@ -207,14 +207,22 @@
   }
 
   .oznaka {
-    font-size: 9px;
-    fill: var(--kh-tekst);
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--kh-ploca);
+    pointer-events: none;
   }
 
-  .sredina {
-    font-size: 9px;
-    font-weight: 700;
-    fill: #fff;
+  .tumac {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--kh-tekst-blago);
+  }
+
+  .tumac strong {
+    color: var(--kh-tekst);
   }
 
   .popis {

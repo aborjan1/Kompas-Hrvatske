@@ -20,12 +20,10 @@
 
   /** @type {{ redovi: Redak[], odabrani: string | null, boja: string, naslov: string,
    *   visinaRetka?: number, onodaberi: (red: Redak) => void }} */
-  let { redovi, odabrani, boja, naslov, visinaRetka = 13, onodaberi } = $props();
+  let { redovi, odabrani, boja, naslov, visinaRetka = 18, onodaberi } = $props();
 
   const NEUTRALNA = '#3a4152';
-  // Chart.js gives the labels at most half the chart width (~129px in the panel), so
-  // the longest county names are cut; the tooltip and the hidden table have them whole.
-  const MAX_OZNAKA = 20;
+  const MAX_OZNAKA = 24;
   const NEUTRALNA_HOVER = '#454d61';
   const bojaTeksta = (ime) => getComputedStyle(document.documentElement).getPropertyValue(ime).trim();
 
@@ -102,7 +100,7 @@
             },
             // Not bold for the selected row: Chart.js sizes the axis from the regular
             // font, so a bold label would be cut. Darker text and the coloured bar mark it.
-            font: { family: 'system-ui, sans-serif', size: 11 },
+            font: { family: 'system-ui, sans-serif', size: 12 },
             // Shared text colours (app.css), so the label reads on light and dark panels.
             color: (ctx) => bojaTeksta(ctx.index === indeks ? '--kh-tekst' : '--kh-tekst-blago'),
           },
