@@ -14,7 +14,7 @@ ih na karti.
 
 ```mermaid
 flowchart LR
-  subgraph Izvori["Izvori (45 skupova, 11 izdavatelja)"]
+  subgraph Izvori["Izvori (46 skupova, 11 izdavatelja)"]
     P[data.gov.hr<br>CKAN API]
     D[službene stranice<br>DZS, MFIN, MRRFEU]
     G[DGU INSPIRE<br>ATOM: granice, adrese]
@@ -41,7 +41,7 @@ flowchart LR
 | --- | --- | --- |
 | Izvori | CKAN Action API (data.gov.hr), izravne poveznice, DGU ATOM | 45 korištenih skupova: 35 s Portala, 10 dopunskih izvora tijela javne vlasti |
 | Preuzimanje | `pipeline/download.py`, `requests` | čita `data/sources.csv`, za skupove s Portala pita CKAN API (`package_show`), preuzima samo nove datoteke, vodi dnevnik |
-| Obrada | pandas, GeoPandas, python-calamine, pdfplumber, scikit-learn | čitači za XLSX/XLS/CSV/PDF/ZIP/GML, usklađivanje naziva i šifri, prostorni spojevi, geokodiranje, 37 pokazatelja, javna nabava (OCDS) i graf veza, EU pozivi, vremenski nizovi, rangovi, tipologija (k-means), odstupanja od sličnih |
+| Obrada | pandas, GeoPandas, python-calamine, pdfplumber, scikit-learn | čitači za XLSX/XLS/CSV/PDF/ZIP/GML, usklađivanje naziva i šifri, prostorni spojevi, geokodiranje, 38 pokazatelja, javna nabava (OCDS) i graf veza, EU pozivi, vremenski nizovi, rangovi, tipologija (k-means), odstupanja od sličnih |
 | Kontrola kvalitete | provjere u `build.py`, pytest (88 testova), ruff, GitHub Actions | obrada staje ako zbrojevi ne odgovaraju izvoru; testovi provjeravaju kod i oblik izlaznih datoteka kod svakog pull requesta |
 | Podatkovni sloj | statične datoteke u `web/public/data/` (≈18 MB, većina se učitava tek po potrebi) | ugovor između obrade i sučelja, opisan u [format-podataka.md](format-podataka.md) |
 | Sučelje | Svelte 5, Vite, Mapbox GL JS, Chart.js, Fuse.js | karta s razinama Država → Županija → Grad, paneli, grafovi, pretraga, priče |

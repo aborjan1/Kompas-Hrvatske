@@ -232,6 +232,24 @@ def test_eu_projekti_zbroj_po_jls():
     assert len(gzip.compress((PODACI / "eu-projekti-jls.json").read_bytes())) < 100_000
 
 
+def test_prirodni_prirast_zbrojevi(meta):
+    """Prirodni prirast (broj osoba): gradovi i općine zbrajaju se točno u županiju, a
+    županije u državu; svih 556 gradova i općina ima podatak."""
+    if "prirodni_prirast" not in meta["pokazatelji"]:
+        pytest.skip("prirodni_prirast još nije u podacima")
+    jls = ucitaj("jls.json")["podrucja"]
+    zup = ucitaj("zupanije.json")["podrucja"]
+    hr = ucitaj("drzava.json")["pokazatelji"]["prirodni_prirast"]
+    vrijednosti = {s: p["pokazatelji"]["prirodni_prirast"] for s, p in jls.items()}
+    assert len(vrijednosti) == 556 and None not in vrijednosti.values()
+    po_zupaniji: dict[str, float] = {}
+    for s, p in jls.items():
+        po_zupaniji[p["nadredeno"]] = po_zupaniji.get(p["nadredeno"], 0) + vrijednosti[s]
+    for z, p in zup.items():
+        assert po_zupaniji[z] == p["pokazatelji"]["prirodni_prirast"], z
+    assert sum(p["pokazatelji"]["prirodni_prirast"] for p in zup.values()) == hr
+
+
 def test_proracuni():
     p = ucitaj("proracuni.json")
     n = len(p["godine"])

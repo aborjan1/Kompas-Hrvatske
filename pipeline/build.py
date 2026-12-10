@@ -121,6 +121,13 @@ def zupanije_i_drzava(godine: dict) -> pd.DataFrame:
     godine["promjena_stanovnistva"] = f"{prva}.→{zadnja}."
     print(f"  procjena stanovništva ({prva}.–{zadnja}., DZS)")
 
+    pk, god = citaci.prirodno_kretanje()
+    t["prirodni_prirast"] = pk[pk.razina.isin(["zupanija", "drzava"])].set_index("zupanija")[
+        "prirodni_prirast"
+    ]
+    godine["prirodni_prirast"] = god
+    print(f"  prirodni prirast ({god}, DZS)")
+
     for citac, opis in [
         (citaci.place_zupanije, "neto plaće"),
         (citaci.zaposleni_zupanije, "zaposleni"),
@@ -305,6 +312,14 @@ def gradovi_i_opcine(
         godine[p] = god
     godine["promjena_stope_niza"] = f"{int(god) - 1}.→{god}."
     opis = "stanovništvo, dob, dohodak, porez, porezne stope"
+    pk, _ = citaci.prirodno_kretanje()
+    pk = pk[pk.razina == "jls"].copy()
+    pk["kljuc"] = uskladi_po_zupanijama(pk, jls)
+    jls = jls.merge(
+        pk[["zupanija", "kljuc", "prirodni_prirast"]], on=["zupanija", "kljuc"], how="left"
+    )
+    bez = jls["prirodni_prirast"].isna().sum()
+    opis += ", prirodni prirast" + (f" ({bez} bez podatka)" if bez else "")
     eu2 = eu_2127_po_jls(jls)
     jls["eu_2127_ugovoreno"] = jls["sifra"].map(eu2["sum"]).fillna(0)
     jls["eu_2127_projekti"] = jls["sifra"].map(eu2["count"]).fillna(0)
@@ -483,6 +498,7 @@ def provjere(t: pd.DataFrame, jls: pd.DataFrame) -> None:
         "neto_dohodak",
         "porez_na_dohodak",
         "bruto_dodana_vrijednost",
+        "prirodni_prirast",
         "eu_ugovoreno",
         "eu_2127_ugovoreno",
         "hbor_krediti",
