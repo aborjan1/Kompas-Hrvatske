@@ -18,6 +18,7 @@
   import { formatVrijednost, postotak } from '../data/format.js';
   import { god, raspon, t } from '../jezik.js';
   import { TEME_POKAZATELJI } from '../data/teme.js';
+  import { ANIMACIJA_GRAFA } from './animacijaGrafa.js';
 
   Chart.register(CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
 
@@ -26,8 +27,6 @@
   const SIVA = '#8a8983';
   // Shared colours (app.css), so axes read on light and dark panels.
   const bojaTeksta = (ime) => getComputedStyle(document.documentElement).getPropertyValue(ime).trim();
-  const smanjenoKretanje =
-    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const podrucje = $derived(nadjiPodrucje($podaci, $view.razina, $view.podrucje));
 
@@ -100,7 +99,7 @@
   function opcije() {
     return {
       maintainAspectRatio: false,
-      animation: smanjenoKretanje ? false : { duration: 250 },
+      animation: ANIMACIJA_GRAFA,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
