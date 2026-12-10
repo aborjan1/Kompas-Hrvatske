@@ -146,11 +146,13 @@
         {#if engleski()}
           {prikaz.ugovora} contracts of the {prikaz.jls ? 'city or municipality' : 'county, its cities and municipalities'}
           administration. The same supplier serving several buyers is common (e.g. electricity supply)
-          and is not an irregularity in itself. Source: EOJN RH contract register.
+          and is not an irregularity in itself. Later years are not shown: since October 2024 (move to the new EOJN) the contract register in this publication is incomplete.
+          Source: EOJN RH contract register.
         {:else}
           {prikaz.ugovora} ugovora uprave {prikaz.jls ? 'grada ili općine' : 'županije, gradova i općina'}.
           Isti dobavljač kod više naručitelja je uobičajen (npr. opskrba strujom) i sam po sebi nije
-          nepravilnost. Izvor: registar ugovora EOJN RH.
+          nepravilnost. Novije godine nisu prikazane: od listopada 2024. (prelazak na novi EOJN) registar ugovora u ovoj objavi nije potpun.
+          Izvor: registar ugovora EOJN RH.
         {/if}
       </p>
     {/if}
