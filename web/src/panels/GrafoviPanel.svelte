@@ -17,7 +17,7 @@
 {#if vidljivo}
   <aside class="kh-panel grafovi" aria-label="{t('Grafovi', 'Charts')}: {podrucje.naziv}">
     <GrafoviKartice>
-      <p class="oznaka" style:color={TEME_POKAZATELJI[$view.tema].boje[3]}>{t('Grafovi', 'Charts')}</p>
+      <p class="oznaka" style:color={TEME_POKAZATELJI[$view.tema].boje[2]}>{t('Grafovi', 'Charts')}</p>
       <h2>{podrucje.naziv}</h2>
     </GrafoviKartice>
   </aside>

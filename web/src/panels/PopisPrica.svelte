@@ -58,7 +58,7 @@
   }
 
   button:hover {
-    background: #e4e3de;
+    background: var(--kh-rub);
   }
 
   button[aria-current='true'] {

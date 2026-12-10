@@ -46,7 +46,7 @@
     margin: 0 0 6px;
     font-size: 13px;
     font-weight: 600;
-    color: #003399;
+    color: #ffcc00;
   }
 
   .ukupno {

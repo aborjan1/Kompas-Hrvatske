@@ -44,7 +44,7 @@
 
   button[aria-pressed='true'] {
     background: var(--kh-naglasak);
-    color: #fff;
+    color: var(--kh-ploca);
   }
 
   button:focus-visible {

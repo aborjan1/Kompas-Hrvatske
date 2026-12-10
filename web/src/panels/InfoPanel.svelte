@@ -134,7 +134,7 @@
     <div class="zaglavlje" {onpointerdown} {onpointerup} onpointercancel={() => (pocetakY = null)}>
       <!-- Announces the area, not a whole tab of charts on every tab change. -->
       <div class="naslov" aria-live="polite">
-        <p class="tema" style:color={TEME_POKAZATELJI[$view.tema].boje[3]}>{temaNaziv}</p>
+        <p class="tema" style:color={TEME_POKAZATELJI[$view.tema].boje[2]}>{temaNaziv}</p>
         <h2>{podrucje.naziv}</h2>
         <!-- Phones: the lowest sheet height shows only this under the name. -->
         {#if brojevi[0]}
@@ -357,7 +357,7 @@
   .pitanje[aria-expanded='true'] .ikona {
     border-color: var(--kh-naglasak);
     background: var(--kh-naglasak);
-    color: #fff;
+    color: var(--kh-ploca);
   }
 
   .objasnjenje {

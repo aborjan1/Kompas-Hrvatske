@@ -127,7 +127,7 @@
   .naziv[aria-expanded='true'] .ikona {
     border-color: var(--kh-naglasak);
     background: var(--kh-naglasak);
-    color: #fff;
+    color: var(--kh-ploca);
   }
 
   .objasnjenje {
