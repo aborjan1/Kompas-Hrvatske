@@ -1,6 +1,6 @@
 {
   "verzija_formata": 1,
-  "generirano": "2026-12-10T15:05:26+00:00",
+  "generirano": "2026-12-10T16:11:43+00:00",
   "probni_podaci": false,
   "probne_granice": false,
   "napomene": [
@@ -88,6 +88,25 @@
       "izvor": "dzs-popis2021",
       "objasnjenje": "Prosječna dob svih stanovnika. Veći broj znači stariju sredinu, s više umirovljenika i manje djece.",
       "godina": "2021"
+    },
+    "prirodni_prirast": {
+      "naziv": "Prirodni prirast",
+      "tema": "ljudi",
+      "jedinica": "osoba",
+      "decimale": 0,
+      "po_stanovniku": {
+        "mnozitelj": 1000,
+        "jedinica": "na 1.000 stanovnika"
+      },
+      "razine": [
+        "drzava",
+        "zupanija",
+        "jls"
+      ],
+      "izvor": "dzs-prirodno-kretanje",
+      "napomena": "Broj živorođenih minus broj umrlih u godini, prema prebivalištu (DZS, prirodno kretanje stanovništva). Na 1.000 stanovnika računa se iz Popisa 2021., pa se malo razlikuje od DZS-ove stope, koja koristi procjenu sredinom godine.",
+      "objasnjenje": "Koliko se djece rodilo više ili manje nego što je ljudi umrlo u godini. Minus znači da broj stanovnika prirodnim putem pada, bez obzira na doseljene i odseljene.",
+      "godina": "2025"
     },
     "prosjecna_neto_placa": {
       "naziv": "Prosječna neto plaća",
@@ -666,6 +685,14 @@
       "licenca": "Otvorena dozvola (OD)",
       "preuzeto": "2026-10-27",
       "dopunski": false
+    },
+    "dzs-prirodno-kretanje": {
+      "naziv": "Prirodno kretanje stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-1-1)",
+      "izdavatelj": "Državni zavod za statistiku",
+      "poveznica": "https://podaci.dzs.hr/media/1s4avrus/stan-2026-1-1_tablice-hr.xlsx",
+      "licenca": "Nije navedena (podaci.dzs.hr)",
+      "preuzeto": "2026-12-10",
+      "dopunski": true
     },
     "dzs-procjena-stanovnistva": {
       "naziv": "Procjena stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-3-1)",
