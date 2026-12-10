@@ -436,9 +436,8 @@ FUNKCIJE = {
 NAPOMENE = {
     "Granice su pojednostavljene za prikaz (županije ~400 m, općine ~80 m).": "Boundaries are "
     "simplified for display (counties ~400 m, municipalities ~80 m).",
-    "EU projekti po gradovima i općinama raspoređeni su prema koordinatama projekta, a po "
-    "županijama prema županiji navedenoj u izvoru.": "EU projects are assigned to cities and "
-    "municipalities by project coordinates, and to counties by the county named in the source.",
+    "EU projekti raspoređeni su po gradu ili općini i po županiji navedenima u izvoru.": "EU "
+    "projects are assigned to the city or municipality and the county named in the source.",
     "Granice županija su probne (Natural Earth) dok ne obradimo DGU granice.": "County "
     "boundaries are provisional (Natural Earth) until the official boundaries are processed.",
     "Šifre gradova i općina su privremene (vidi data/areas.csv).": "City and municipality codes "

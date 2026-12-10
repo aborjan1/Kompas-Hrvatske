@@ -166,6 +166,48 @@ def test_koordinate_u_hrvatskoj():
         assert 13.2 <= lon <= 19.5 and 42.2 <= lat <= 46.6
 
 
+def test_eu_projekti_u_gradu_ili_opcini_iz_izvora():
+    """Svaki EU projekt 2014.–2020. je u gradu ili općini iz stupca mjesto, u županiji iz
+    izvora, i točka leži u tom gradu ili općini (build.py, eu_jls_po_mjestu). Sama provjera
+    „točka je u poligonu” nije dovoljna, jer bi prošla i kad se grad ili općina računa iz točke.
+    """
+    from nazivi import kljuc, uskladi
+    from shapely.geometry import Point, shape
+
+    poligoni, nazivi = {}, {}
+    for p in sorted((PODACI / "jls").glob("*.geojson")):
+        for f in json.loads(p.read_text(encoding="utf-8"))["features"]:
+            sifra = f["properties"]["sifra"]
+            poligoni[sifra] = shape(f["geometry"])
+            nazivi[sifra] = (f["properties"]["zupanija"], kljuc(f["properties"]["naziv"]))
+
+    tocke = ucitaj("tocke/eu-projekti.geojson")["features"]
+
+    def kljuc_mjesta(p: dict) -> str:
+        return kljuc(re.sub(r"\s*\(.*\)", "", p["mjesto"]))
+
+    # Nazivi iz izvora → nazivi gradova i općina, županiju po županiju, kao u build.py.
+    po_zupaniji: dict[str, list[str]] = {}
+    for f in tocke:
+        po_zupaniji.setdefault(f["properties"]["zupanija"], []).append(
+            kljuc_mjesta(f["properties"])
+        )
+    mapa = {
+        z: uskladi(k, [n for zz, n in nazivi.values() if zz == z]) for z, k in po_zupaniji.items()
+    }
+
+    krivo = []
+    for f in tocke:
+        p = f["properties"]
+        jls = p["jls"]
+        assert jls is not None, f"{p['sifra']}: nema grada ili općine ({p['mjesto']})"
+        if nazivi[jls] != (p["zupanija"], mapa[p["zupanija"]].get(kljuc_mjesta(p))):
+            krivo.append(f"{p['sifra']}: {p['mjesto']} → {jls}")
+        elif not poligoni[jls].contains(Point(f["geometry"]["coordinates"])):
+            krivo.append(f"{p['sifra']}: točka nije u {jls}")
+    assert not krivo, f"{len(krivo)} EU projekata u krivom gradu ili općini, npr. {krivo[:5]}"
+
+
 def test_proracuni():
     p = ucitaj("proracuni.json")
     n = len(p["godine"])

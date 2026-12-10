@@ -466,8 +466,10 @@ nastale su samo zato što su izdavatelji u međuvremenu objavili novije podatke.
 - **HBOR krediti**: tablice ne navode valutu. Provjereno je da su tablice prije 2023. u
   kunama (program propisuje kunske kredite, a iznosi su u rasponu programa), a one iz 2023.
   u eurima (iznosi su točno preračunate kune).
-- **EU projekti 2014.–2020.** po gradovima i općinama raspoređeni su po koordinatama
-  projekta; 11 točaka je izvan kopna, a 10 projekata nema županiju.
+- **EU projekti 2014.–2020.** po gradovima i općinama raspoređeni su po gradu ili općini
+  navedenoj u izvoru (stupac mjesto), a ne po koordinatama: izvor daje koordinate po mjestu, a
+  ne po projektu. 341 točka (330 u drugom gradu ili općini, 11 u Sloveniji) zato je
+  premještena u svoj grad ili općinu. 10 projekata nema županiju.
 - **EU projekti 2021.–2027.** po gradovima i općinama raspoređeni su po sjedištu korisnika,
   samo za projekte koji se provode u županiji sjedišta.
 - **Proračuni**: rashodi po funkcijama ne uključuju prijenose drugim proračunima, pa je

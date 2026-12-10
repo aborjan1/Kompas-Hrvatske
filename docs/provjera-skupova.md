@@ -60,7 +60,7 @@ Sva tri skupa su u `sources.csv` označena s `aktivno = ne`.
 - Koordinate su u EPSG:3035 s redoslijedom osi sjever–istok; obrada ih okreće.
 - Svih 556 gradova i općina iz DGU-a spojeno je sa šifrarnikom po nazivu; time JLS imaju službene šifre.
 - ATOM usluga navodi „ograničenje javnog pristupa prema čl. 13. st. 1. t. (e) INSPIRE Direktive”, a data.gov.hr isti skup (i adrese) vodi pod Otvorenom dozvolom. **Odgovor organizatora (29. 10. 2026.):** oba skupa su pod Otvorenom dozvolom, kao i usluge DGU-a prema INSPIRE geoportalu; podatke preuzete javnim uslugama bez autentifikacije smijemo koristiti, mijenjati i objaviti (uključujući pojednostavljene granice i koordinate adresa), uz navođenje izvora (DGU), datuma preuzimanja i poveznice na Otvorenu dozvolu.
-- EU projekti raspoređeni po JLS prema koordinatama: 54 od 8.355 točaka leži u drugoj županiji od one upisane u izvoru, a 11 izvan kopna.
+- EU projekti 2014.–2020.: koordinate su po mjestu, a ne po projektu. Po koordinatama bi 330 od 8.355 projekata (77,0 mil. EUR ESIF) palo u drugi grad ili općinu, od toga 54 (17,6 mil. EUR) u drugu županiju, a 11 (3,9 mil. EUR: Bukovlje, Podturen, Rovišće, Lobor) ima točku u Sloveniji. Svih 330 dijeli samo 76 točaka (npr. Nedelišće → Čakovec 47 projekata). Zato se grad ili općina uzima iz stupca mjesto, a 341 točka premješta se u svoj grad ili općinu (#146).
 
 ## Faza 4 (razina Grad)
 

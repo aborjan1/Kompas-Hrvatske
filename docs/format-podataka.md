@@ -473,8 +473,11 @@ mijenja se samo stanje, a granice se ne učitavaju ponovno.
 }
 ```
 
-`jls` je šifra grada ili općine u kojoj točka leži (prema granicama DGU-a); `null` za
-11 točaka izvan kopna (npr. na moru). Datoteka ima oko 3,6 MB, pa je treba učitati tek kad korisnik uključi sloj, a točke
+`jls` je šifra grada ili općine iz stupca mjesto u izvoru (u županiji iz izvora). Izvor daje
+koordinate po mjestu, a ne po projektu, pa neke pokazuju na susjedno mjesto ili mjesto istog
+imena, a 11 ih je u Sloveniji. Takva točka (341 od 8.355) premještena je na
+`representative_point()` poligona svog grada ili općine, pa svaka točka leži u gradu ili općini
+iz `jls` (test `test_eu_projekti_u_gradu_ili_opcini_iz_izvora`). Datoteka ima oko 3,6 MB, pa je treba učitati tek kad korisnik uključi sloj, a točke
 grupirati (`cluster: true`). Za 3D stupce teme Novac koristi se `esif_eur`.
 
 ## Gradovi: `gradovi/`
