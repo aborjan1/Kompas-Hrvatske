@@ -1,10 +1,11 @@
 """Engleski tekstovi za sučelje (pipeline/prijevodi.py)."""
 
 import pytest
-from pokazatelji import POKAZATELJI, TEME
-from prijevodi import POKAZATELJI as EN
-from prijevodi import TEME as TEME_EN
-from prijevodi import godina_en, napomena_poziva_en
+
+from pipeline.pokazatelji import POKAZATELJI, TEME
+from pipeline.prijevodi import POKAZATELJI as EN
+from pipeline.prijevodi import TEME as TEME_EN
+from pipeline.prijevodi import godina_en, napomena_poziva_en
 
 
 @pytest.mark.parametrize(

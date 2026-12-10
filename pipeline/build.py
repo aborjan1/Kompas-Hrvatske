@@ -22,29 +22,29 @@ from __future__ import annotations
 import csv
 import sys
 from collections import Counter
-from datetime import UTC, datetime
 from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import citaci  # noqa: E402
-import eu_pozivi  # noqa: E402
-import gradovi  # noqa: E402
-import granice  # noqa: E402
-import nabava  # noqa: E402
-import nizovi  # noqa: E402
-import postavke  # noqa: E402
-import prijevodi  # noqa: E402
-import proracuni  # noqa: E402
-import sifrarnik  # noqa: E402
-import tipologija  # noqa: E402
-import uvidi  # noqa: E402
-from izvoz import IZLAZ, dodaj_rang, dodaj_slicne, spremi_json, zapis_podrucja  # noqa: E402
-from nazivi import kljuc, uskladi  # noqa: E402
-from pokazatelji import POKAZATELJI, TEME  # noqa: E402
-from zupanije import ZUPANIJE  # noqa: E402
+from pipeline import (
+    citaci,
+    eu_pozivi,
+    gradovi,
+    granice,
+    nabava,
+    nizovi,
+    postavke,
+    prijevodi,
+    proracuni,
+    sifrarnik,
+    tipologija,
+    uvidi,
+)
+from pipeline.izvoz import IZLAZ, dodaj_rang, dodaj_slicne, spremi_json, zapis_podrucja
+from pipeline.nazivi import kljuc, uskladi
+from pipeline.pokazatelji import POKAZATELJI, TEME
+from pipeline.zupanije import ZUPANIJE
 
 KORIJEN = Path(__file__).resolve().parent.parent
 OBRADA = KORIJEN / "data" / "obrada"
@@ -478,6 +478,13 @@ def meta_izvori(potrebni: set[str], dgu: bool) -> dict:
     return out
 
 
+def najnovije_preuzeto(izvori: dict) -> str | None:
+    """Najnoviji datum preuzimanja među izvorima u meta.json (i dijelovima zbirnih izvora)."""
+    datumi = [i.get("preuzeto") for i in izvori.values()]
+    datumi += [d.get("preuzeto") for i in izvori.values() for d in i.get("dijelovi", [])]
+    return max((d for d in datumi if d), default=None)
+
+
 # --------------------------------------------------------------------------- provjere
 
 
@@ -546,7 +553,6 @@ def provjere(t: pd.DataFrame, jls: pd.DataFrame) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sada = datetime.now(UTC).isoformat(timespec="seconds")
     godine: dict[str, str] = {}
 
     korak("1. Šifrarnik")
@@ -646,7 +652,7 @@ def main() -> None:
     drzava = zapis_podrucja(
         "HR", "Republika Hrvatska", "drzava", None, vrijednosti(t.loc["HR"], "drzava")
     )
-    spremi_json("drzava.json", {"generirano": sada, **drzava})
+    spremi_json("drzava.json", drzava)
 
     podrucja = {}
     for sif, (naziv, _) in ZUPANIJE.items():
@@ -655,7 +661,7 @@ def main() -> None:
         )
     dodaj_rang(podrucja)
     dodaj_slicne(podrucja)
-    spremi_json("zupanije.json", {"generirano": sada, "podrucja": podrucja})
+    spremi_json("zupanije.json", {"podrucja": podrucja})
 
     pj = {}
     for _, r in jls.sort_values("sifra").iterrows():
@@ -664,14 +670,14 @@ def main() -> None:
         pj[r.sifra]["slicni_profil"] = tip["slicni"].get(r.sifra, [])
     dodaj_rang(pj)
     dodaj_slicne(pj)
-    spremi_json("jls.json", {"generirano": sada, "podrucja": pj}, uvlaka=None)
+    spremi_json("jls.json", {"podrucja": pj}, uvlaka=None)
 
     # „Što je neobično ovdje”: odstupanja od gradova i općina istog tipa
     uv = uvidi.izracunaj(pj)
     uvidi.provjeri(uv, len(pj))
     imaju = sum(1 for u in uv["podrucja"].values() if u)
     print(f"  Uvidi „Što je neobično ovdje”: {imaju} od {len(pj)} gradova i općina")
-    spremi_json("uvidi.json", {"generirano": sada, **uv}, uvlaka=None)
+    spremi_json("uvidi.json", uv, uvlaka=None)
 
     tocke = eu_tocke(eu_jls)
     spremi_json("tocke/eu-projekti.geojson", tocke, uvlaka=None)  # otvoreni podatak
@@ -681,12 +687,15 @@ def main() -> None:
     spremi_json("proracuni.json", pr_json, uvlaka=None)
     spremi_json("nabava.json", nab_json, uvlaka=None)
     spremi_json("eu-pozivi.json", pozivi)
-    spremi_json("nizovi.json", {"generirano": sada, **nz}, uvlaka=None)
+    spremi_json("nizovi.json", nz, uvlaka=None)
 
     pokazatelji = {p: {**d, "godina": godine.get(p)} for p, d in POKAZATELJI.items()}
+    izvori = meta_izvori({d["izvor"] for d in POKAZATELJI.values()} | {"eu-pozivi"}, dgu)
     meta = {
         "verzija_formata": 1,
-        "generirano": sada,
+        # Datum najnovijeg preuzimanja izvora, a ne sat pokretanja: build bez novih podataka
+        # ne mijenja nijednu datoteku.
+        "generirano": najnovije_preuzeto(izvori),
         "probni_podaci": False,
         "probne_granice": not dgu,
         "napomene": (
@@ -702,7 +711,7 @@ def main() -> None:
         ),
         "teme": TEME,
         "pokazatelji": pokazatelji,
-        "izvori": meta_izvori({d["izvor"] for d in POKAZATELJI.values()} | {"eu-pozivi"}, dgu),
+        "izvori": izvori,
         "tipologija": tip["meta"],
     }
     spremi_json("meta.json", meta)
@@ -710,10 +719,10 @@ def main() -> None:
     # Engleski tekstovi za sučelje (prekidač HR/EN); build staje ako nekom tekstu fali prijevod.
     en = prijevodi.izracunaj(meta, nz, pr_json, pozivi, nab_json)
     prijevodi.provjeri(en, meta)
-    spremi_json("en.json", {"generirano": sada, **en})
+    spremi_json("en.json", en)
 
     korak("4. Gradovi: Zagreb (četvrti) i Rijeka")
-    gradovi.main(sada)
+    gradovi.main()
 
     nedostaje = [p for p in POKAZATELJI if p not in godine]
     if nedostaje:

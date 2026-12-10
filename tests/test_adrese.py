@@ -2,7 +2,8 @@
 
 import pandas as pd
 import pytest
-from adrese import geokodiraj, kljuc_ulice, posvojni, razdvoji_broj
+
+from pipeline.adrese import geokodiraj, kljuc_ulice, posvojni, razdvoji_broj
 
 
 @pytest.mark.parametrize(

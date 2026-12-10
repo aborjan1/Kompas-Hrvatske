@@ -12,10 +12,11 @@ proračuna, a zbirne listove Ministarstva koristimo samo za provjeru (vidi provj
 
 from __future__ import annotations
 
-import citaci
 import pandas as pd
-from nazivi import uskladi
-from zupanije import ZUPANIJE
+
+from pipeline import citaci
+from pipeline.nazivi import uskladi
+from pipeline.zupanije import ZUPANIJE
 
 FUNKCIJE = [f"{i:02d}" for i in range(1, 11)]
 ULAGANJA_GODINA = 3  # ulaganja = godišnji prosjek zadnjih toliko godina

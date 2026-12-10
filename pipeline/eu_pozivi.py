@@ -24,12 +24,11 @@ pozivu, pa sučelje uz svaki poziv navodi izvorni tekst o prijaviteljima.
 from __future__ import annotations
 
 import re
-from datetime import date
 
-import citaci
 import pandas as pd
-import postavke
-from nazivi import kljuc, sifra_zupanije
+
+from pipeline import citaci, postavke
+from pipeline.nazivi import kljuc, sifra_zupanije
 
 # NUTS 2 regije (HR NUTS 2021) → županije
 NUTS2 = {
@@ -240,7 +239,6 @@ def izracunaj(jls: pd.DataFrame) -> dict:
         )
     pozivi.sort(key=lambda p: (p["pocetak"] or "9999", p["naziv"]))
     return {
-        "azurirano": date.today().isoformat(),
         "godina": postavke.EU_POZIVI_GODINA,
         "napomena": postavke.EU_POZIVI_NAPOMENA["hr"],
         "ukupno_poziva": len(pozivi) + bez_uloge,

@@ -15,8 +15,9 @@ import re
 from pathlib import Path
 
 import pandas as pd
-import postavke
-from nazivi import kljuc, sifra_zupanije
+
+from pipeline import postavke
+from pipeline.nazivi import kljuc, sifra_zupanije
 
 KORIJEN = Path(__file__).resolve().parent.parent
 RAW = KORIJEN / "data" / "raw"
