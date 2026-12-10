@@ -18,10 +18,14 @@
 
     const redovi = [];
     let bezPodatka = 0;
-    let poStanovniku = false;
+    const jedinica = pokazatelj.po_stanovniku?.jedinica;
+    const mjera = !jedinica
+      ? ''
+      : jedinica === 'EUR po stanovniku'
+        ? t(' po stanovniku', ' per resident')
+        : t(` ${jedinica}`, ' per 1,000 residents');
     for (const z of Object.values(p.zupanije)) {
-      const o = ocitaj(z, kljuc, pokazatelj, v.mjera);
-      poStanovniku = o.poStanovniku;
+      const o = ocitaj(z, kljuc, pokazatelj, 'po-stanovniku');
       if (o.value === null) {
         bezPodatka++;
         continue;
@@ -39,7 +43,7 @@
     const indeks = redovi.findIndex((r) => r.id === v.podrucje);
 
     return {
-      naslov: jednostavniNaziv(kljuc, pokazatelj) + (poStanovniku ? t(' po stanovniku', ' per resident') : ''),
+      naslov: jednostavniNaziv(kljuc, pokazatelj) + mjera,
       godina: pokazatelj.godina,
       redovi,
       odabrani: indeks >= 0 ? redovi[indeks] : null,

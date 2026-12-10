@@ -111,13 +111,16 @@
         },
       },
       scales: {
-        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: bojaTeksta('--kh-tekst-blago') } },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 12 }, color: bojaTeksta('--kh-tekst-blago'), maxRotation: 0, autoSkipPadding: 6 },
+        },
         y: {
           beginAtZero: true,
           grid: { color: bojaTeksta('--kh-rub') },
           border: { display: false },
           ticks: {
-            font: { size: 10 },
+            font: { size: 12 },
             color: bojaTeksta('--kh-tekst-blago'),
             maxTicksLimit: 5,
             callback: (v) => trenutni.kratko(Number(v)),
@@ -210,7 +213,7 @@
     margin: 0 0 4px;
     padding: 0;
     list-style: none;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--kh-tekst-blago);
   }
 
@@ -231,7 +234,7 @@
 
   .platno {
     position: relative;
-    height: 150px;
+    height: 180px;
   }
 
   .sr-only {

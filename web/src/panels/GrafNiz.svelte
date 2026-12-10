@@ -134,14 +134,14 @@
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { size: 10 }, color: bojaTeksta('--kh-tekst-blago'), maxRotation: 0, autoSkipPadding: 6 },
+          ticks: { font: { size: 12 }, color: bojaTeksta('--kh-tekst-blago'), maxRotation: 0, autoSkipPadding: 6 },
         },
         y: {
           beginAtZero: odNule,
           grid: { color: bojaTeksta('--kh-rub') },
           border: { display: false },
           ticks: {
-            font: { size: 10 },
+            font: { size: 12 },
             color: bojaTeksta('--kh-tekst-blago'),
             maxTicksLimit: 4,
             callback: (v) => trenutni.kratko(Number(v)),
@@ -209,7 +209,7 @@
 
   .platno {
     position: relative;
-    height: 110px;
+    height: 180px;
   }
 
   .sr-only {
