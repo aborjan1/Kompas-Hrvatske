@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -388,6 +389,39 @@ def eu_tocke(eu_jls: pd.DataFrame | None = None) -> dict:
     return {"type": "FeatureCollection", "presjek": presjek, "features": znacajke}
 
 
+EU_NAJVECIH = 5  # najvećih projekata po gradu ili općini u eu-projekti-jls.json
+
+
+def eu_zbroj_po_jls(tocke: dict) -> dict:
+    """EU projekti 2014.–2020. zbrojeni po gradu ili općini (eu-projekti-jls.json).
+
+    Web nikad ne treba pojedinačne projekte, samo krug po gradu ili općini (položaj, broj,
+    iznos) i pet najvećih projekata, pa umjesto cijelog tocke/eu-projekti.geojson (~3,8 MB)
+    preuzima ovaj zbroj. Pravila su ista kao u pregledniku do sada: točke bez jls se
+    preskaču, mjesto je s prve točke, položaj je najčešća koordinata (kod izjednačenja prva
+    po redu), a najveći projekti su složeni stabilno po esif_eur.
+    """
+    po_jls: dict[str, list[dict]] = {}
+    for f in tocke["features"]:
+        if f["properties"]["jls"]:
+            po_jls.setdefault(f["properties"]["jls"], []).append(f)
+    podrucja = {}
+    for sifra, fs in po_jls.items():
+        polozaj = Counter(tuple(f["geometry"]["coordinates"]) for f in fs).most_common(1)[0][0]
+        najveci = sorted(fs, key=lambda f: -f["properties"]["esif_eur"])[:EU_NAJVECIH]
+        podrucja[sifra] = {
+            "sifra": sifra,
+            "mjesto": fs[0]["properties"]["mjesto"],
+            "polozaj": list(polozaj),
+            "broj": len(fs),
+            "esif_eur": sum(f["properties"]["esif_eur"] for f in fs),
+            "najveci": [
+                {k: f["properties"][k] for k in ("naziv", "korisnik", "esif_eur")} for f in najveci
+            ],
+        }
+    return {"presjek": tocke["presjek"], "podrucja": podrucja}
+
+
 # --------------------------------------------------------------------------- meta
 
 
@@ -621,7 +655,9 @@ def main() -> None:
     print(f"  Uvidi „Što je neobično ovdje”: {imaju} od {len(pj)} gradova i općina")
     spremi_json("uvidi.json", {"generirano": sada, **uv}, uvlaka=None)
 
-    spremi_json("tocke/eu-projekti.geojson", eu_tocke(eu_jls), uvlaka=None)
+    tocke = eu_tocke(eu_jls)
+    spremi_json("tocke/eu-projekti.geojson", tocke, uvlaka=None)  # otvoreni podatak
+    spremi_json("eu-projekti-jls.json", eu_zbroj_po_jls(tocke), uvlaka=None)  # za web
     pr_json = proracuni.json_nizovi(pr)
     nab_json = nabava.json_veze(nab)
     spremi_json("proracuni.json", pr_json, uvlaka=None)

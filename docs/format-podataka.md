@@ -18,7 +18,8 @@ Sve datoteke nalaze se u `web/public/data/` i nastaju naredbom `python pipeline/
 | `zupanije.json` | Brojke, rangovi i slična područja za svaku županiju | Boro, Rafael |
 | `jls.json` | Brojke, rangovi i slična područja za svih 556 gradova i općina | Boro, Rafael |
 | `jls/<šifra županije>.geojson` | Granice gradova i općina jedne županije (21 datoteka, DGU) | Boro |
-| `tocke/eu-projekti.geojson` | 8.355 EU projekata (OPKK 2014.–2020.) kao točke | Boro |
+| `tocke/eu-projekti.geojson` | 8.355 EU projekata (OPKK 2014.–2020.) kao točke (otvoreni podatak; web ga ne preuzima) | testovi |
+| `eu-projekti-jls.json` | Isti EU projekti zbrojeni po gradu ili općini, s 5 najvećih projekata | Boro |
 | `proracuni.json` | Proračuni 2019.–2025. i rashodi po namjeni (grafovi teme Novac) | Rafael |
 | `nizovi.json` | Vremenski nizovi za grafove tema Ljudi, Porezi, Imovina i Nabava | Rafael |
 | `nabava.json` | Najveći dobavljači i graf veza u javnoj nabavi, po području | Rafael |
@@ -477,8 +478,33 @@ mijenja se samo stanje, a granice se ne učitavaju ponovno.
 koordinate po mjestu, a ne po projektu, pa neke pokazuju na susjedno mjesto ili mjesto istog
 imena, a 11 ih je u Sloveniji. Takva točka (341 od 8.355) premještena je na
 `representative_point()` poligona svog grada ili općine, pa svaka točka leži u gradu ili općini
-iz `jls` (test `test_eu_projekti_u_gradu_ili_opcini_iz_izvora`). Datoteka ima oko 3,6 MB, pa je treba učitati tek kad korisnik uključi sloj, a točke
-grupirati (`cluster: true`). Za 3D stupce teme Novac koristi se `esif_eur`.
+iz `jls` (test `test_eu_projekti_u_gradu_ili_opcini_iz_izvora`). Datoteka ima oko 3,8 MB
+(oko 560 KB gzipano). Ostaje kao otvoreni podatak i za testove, a karta preuzima zbroj
+`eu-projekti-jls.json`.
+
+## `eu-projekti-jls.json`
+
+Isti projekti zbrojeni po gradu ili općini (`eu_zbroj_po_jls` u `pipeline/build.py`). Karta ga
+preuzme kad korisnik prvi put uključi „EU projekti” (oko 320 KB, oko 80 KB gzipano):
+
+```json
+{
+  "presjek": "31.05.2023",
+  "podrucja": {
+    "05207": {
+      "sifra": "05207", "mjesto": "Zadar", "polozaj": [15.23137, 44.11937],
+      "broj": 87, "esif_eur": 195527229,
+      "najveci": [{"naziv": "…", "korisnik": "…", "esif_eur": 49215861}]
+    }
+  }
+}
+```
+
+- `polozaj`: najčešća koordinata projekata tog grada ili općine (kod izjednačenja prva po redu).
+- `broj` i `esif_eur`: broj projekata i zbroj EU sredstava (EUR).
+- `najveci`: do 5 projekata s najvećim `esif_eur`.
+- Gradovi i općine bez projekata nisu u `podrucja`. Test
+  `test_eu_projekti_zbroj_po_jls` uspoređuje datoteku s `tocke/eu-projekti.geojson`.
 
 ## Gradovi: `gradovi/`
 

@@ -208,6 +208,30 @@ def test_eu_projekti_u_gradu_ili_opcini_iz_izvora():
     assert not krivo, f"{len(krivo)} EU projekata u krivom gradu ili općini, npr. {krivo[:5]}"
 
 
+def test_eu_projekti_zbroj_po_jls():
+    """eu-projekti-jls.json (web) = zbroj tocke/eu-projekti.geojson po gradu ili općini."""
+    import gzip
+
+    tocke = ucitaj("tocke/eu-projekti.geojson")
+    zbroj = ucitaj("eu-projekti-jls.json")
+    assert zbroj["presjek"] == tocke["presjek"]
+    po_jls: dict[str, list[dict]] = {}
+    for f in tocke["features"]:
+        if f["properties"]["jls"]:
+            po_jls.setdefault(f["properties"]["jls"], []).append(f["properties"])
+    assert set(zbroj["podrucja"]) == set(po_jls)
+    for sifra, projekti in po_jls.items():
+        z = zbroj["podrucja"][sifra]
+        assert z["sifra"] == sifra
+        assert z["broj"] == len(projekti), sifra
+        assert z["esif_eur"] == sum(p["esif_eur"] for p in projekti), sifra
+        najveci = sorted(projekti, key=lambda p: -p["esif_eur"])[:5]
+        assert [p["naziv"] for p in z["najveci"]] == [p["naziv"] for p in najveci], sifra
+    assert sum(z["broj"] for z in zbroj["podrucja"].values()) == sum(map(len, po_jls.values()))
+    # Web preuzima ovu datoteku umjesto cijelog geojsona; preko mreže ide gzipana.
+    assert len(gzip.compress((PODACI / "eu-projekti-jls.json").read_bytes())) < 100_000
+
+
 def test_proracuni():
     p = ucitaj("proracuni.json")
     n = len(p["godine"])

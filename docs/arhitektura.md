@@ -99,7 +99,7 @@ Detaljan opis svih koraka, izvora i provjera: [podaci-dokumentacija.md](podaci-d
 | `eu-pozivi.json` | planirani EU pozivi za 2026. s ulogom gradova, općina i županija | uz temu Novac |
 | `uvidi.json` | „Što je neobično ovdje”: do tri odstupanja od istog tipa po gradu ili općini | pri prvom otvaranju grada ili općine |
 | `en.json` | engleski tekstovi podataka (pokazatelji, teme, tipologija, nizovi, županije, napomene) | kad korisnik odabere EN |
-| `tocke/eu-projekti.geojson` | EU projekti po gradovima i općinama | uz gumb „EU projekti” |
+| `eu-projekti-jls.json` | EU projekti zbrojeni po gradu ili općini, s 5 najvećih (iz `tocke/eu-projekti.geojson`) | uz gumb „EU projekti” |
 | `gradovi/…` | Zagreb po četvrtima (pokazatelji, slojevi, 3D zgrade) i Rijeka | pri otvaranju gradskog prikaza Zagreba ili Rijeke |
 | `svemir.geojson` | maska oko hrvatskog kopna za prikaz „Hrvatska u svemiru” | na početku |
 
