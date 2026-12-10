@@ -604,7 +604,7 @@
         "jls"
       ],
       "izvor": "eojn-ugovori",
-      "napomena": "Zbroj vrijednosti ugovora koje je uprava grada, općine ili županije sklopila u pet godina (registar ugovora EOJN RH), bez njezinih ustanova i trgovačkih društava; kune preračunate tečajem 7,5345. Za županiju: uprava županije i svi njezini gradovi i općine.",
+      "napomena": "Zbroj vrijednosti ugovora koje je uprava grada, općine ili županije sklopila u pet godina (registar ugovora EOJN RH), bez njezinih ustanova i trgovačkih društava; kune preračunate tečajem 7,5345. Za županiju: uprava županije i svi njezini gradovi i općine. Novije godine nisu prikazane: od listopada 2024. (prelazak na novi EOJN) registar ugovora u ovoj objavi nije potpun.",
       "objasnjenje": "Koliko je grad ili općina u pet godina ugovorila kroz javnu nabavu: radove, robu i usluge, npr. ceste, zgrade, energiju i održavanje.",
       "objasnjenje_zupanija": "Koliko su uprave županije, gradova i općina na tom području u pet godina ugovorile kroz javnu nabavu: radove, robu i usluge, npr. ceste, zgrade, energiju i održavanje.",
       "godina": "2019.–2023."
@@ -621,7 +621,7 @@
         "jls"
       ],
       "izvor": "eojn-ugovori",
-      "napomena": "Vrijednost ugovora s dobavljačem s najviše ugovorenog novca, podijeljena ukupnom vrijednošću ugovora u istih pet godina.",
+      "napomena": "Vrijednost ugovora s dobavljačem s najviše ugovorenog novca, podijeljena ukupnom vrijednošću ugovora u istih pet godina. Novije godine nisu prikazane: od listopada 2024. (prelazak na novi EOJN) registar ugovora u ovoj objavi nije potpun.",
       "objasnjenje": "Koliki je dio novca iz javne nabave otišao jednoj tvrtki, onoj koja je dobila najviše. Visok udio znači oslanjanje na jednog dobavljača; kod malih općina s malo ugovora to je češće i samo po sebi nije nepravilnost.",
       "godina": "2019.–2023."
     },
@@ -637,7 +637,7 @@
         "jls"
       ],
       "izvor": "eojn-ugovori",
-      "napomena": "Udio vrijednosti ugovora iz pregovaračkog postupka bez prethodne objave u ukupnoj vrijednosti ugovora u istih pet godina.",
+      "napomena": "Udio vrijednosti ugovora iz pregovaračkog postupka bez prethodne objave u ukupnoj vrijednosti ugovora u istih pet godina. Novije godine nisu prikazane: od listopada 2024. (prelazak na novi EOJN) registar ugovora u ovoj objavi nije potpun.",
       "objasnjenje": "Koliki je dio ugovora sklopljen bez javnog poziva svim ponuditeljima. Zakon to dopušta samo u posebnim slučajevima, npr. kod hitnosti ili kad posao može obaviti samo jedan ponuditelj.",
       "godina": "2019.–2023."
     }

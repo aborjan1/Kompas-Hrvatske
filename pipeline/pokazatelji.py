@@ -30,6 +30,13 @@ TEME = {
 }
 
 _PO_ST_EUR = {"mnozitelj": 1, "jedinica": "EUR po stanovniku"}
+
+# Uz pokazatelje i niz nabave: zašto registar ugovora ne ide dalje od zadnje godine
+# (nabava.py). Bez godine kraja, jer se ona vidi na osi grafa i u naslovu grafa veza.
+NABAVA_NEPOTPUNO = (
+    "Novije godine nisu prikazane: od listopada 2024. (prelazak na novi EOJN) registar "
+    "ugovora u ovoj objavi nije potpun."
+)
 _NA_1000 = {"mnozitelj": 1000, "jedinica": "na 1.000 stanovnika"}
 
 POKAZATELJI: dict[str, dict] = {
@@ -489,7 +496,7 @@ POKAZATELJI: dict[str, dict] = {
         "napomena": "Zbroj vrijednosti ugovora koje je uprava grada, općine ili županije "
         "sklopila u pet godina (registar ugovora EOJN RH), bez njezinih ustanova i trgovačkih "
         "društava; kune preračunate tečajem 7,5345. Za županiju: uprava županije i svi njezini "
-        "gradovi i općine.",
+        "gradovi i općine. " + NABAVA_NEPOTPUNO,
         "objasnjenje": "Koliko je grad ili općina u pet godina ugovorila kroz javnu nabavu: "
         "radove, robu i usluge, npr. ceste, zgrade, energiju i održavanje.",
         "objasnjenje_zupanija": "Koliko su uprave županije, gradova i općina na tom području u "
@@ -505,7 +512,7 @@ POKAZATELJI: dict[str, dict] = {
         "razine": ["drzava", "zupanija", "jls"],
         "izvor": "eojn-ugovori",
         "napomena": "Vrijednost ugovora s dobavljačem s najviše ugovorenog novca, podijeljena "
-        "ukupnom vrijednošću ugovora u istih pet godina.",
+        "ukupnom vrijednošću ugovora u istih pet godina. " + NABAVA_NEPOTPUNO,
         "objasnjenje": "Koliki je dio novca iz javne nabave otišao jednoj tvrtki, onoj koja je "
         "dobila najviše. Visok udio znači oslanjanje na jednog dobavljača; kod malih općina s "
         "malo ugovora to je češće i samo po sebi nije nepravilnost.",
@@ -519,7 +526,7 @@ POKAZATELJI: dict[str, dict] = {
         "razine": ["drzava", "zupanija", "jls"],
         "izvor": "eojn-ugovori",
         "napomena": "Udio vrijednosti ugovora iz pregovaračkog postupka bez prethodne objave u "
-        "ukupnoj vrijednosti ugovora u istih pet godina.",
+        "ukupnoj vrijednosti ugovora u istih pet godina. " + NABAVA_NEPOTPUNO,
         "objasnjenje": "Koliki je dio ugovora sklopljen bez javnog poziva svim ponuditeljima. "
         "Zakon to dopušta samo u posebnim slučajevima, npr. kod hitnosti ili kad posao može "
         "obaviti samo jedan ponuditelj.",

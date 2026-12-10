@@ -24,6 +24,12 @@ TEME = {
     "nabava": "Procurement",
 }
 
+# Engleski NABAVA_NEPOTPUNO (pokazatelji.py): uz pokazatelje i niz nabave.
+NABAVA_NEPOTPUNO = (
+    "Later years are not shown: since October 2024 (move to the new EOJN) the contract "
+    "register in this publication is incomplete."
+)
+
 # naziv: official name (shown as "Official name"); objasnjenje: plain-language meaning;
 # napomena: how it is calculated (only where the Croatian original has one).
 POKAZATELJI: dict[str, dict[str, str]] = {
@@ -274,7 +280,7 @@ POKAZATELJI: dict[str, dict[str, str]] = {
         "napomena": "Total value of contracts signed in five years by the administration of the "
         "city, municipality or county (EOJN RH contract register), without its institutions and "
         "companies; kuna converted at 7.5345. For a county: the county administration and all "
-        "its cities and municipalities.",
+        "its cities and municipalities. " + NABAVA_NEPOTPUNO,
         "objasnjenje_zupanija": "How much the administrations of the county, its cities and "
         "municipalities contracted through public procurement in five years: works, goods and "
         "services such as roads, buildings, energy and maintenance.",
@@ -285,7 +291,7 @@ POKAZATELJI: dict[str, dict[str, str]] = {
         "received the most. A high share means reliance on one supplier; in small municipalities "
         "with few contracts this is more common and is not an irregularity in itself.",
         "napomena": "Value of contracts with the supplier with the most contracted money, divided "
-        "by the total value of contracts in the same five years.",
+        "by the total value of contracts in the same five years. " + NABAVA_NEPOTPUNO,
     },
     "nabava_bez_objave": {
         "naziv": "Contracts awarded without prior publication",
@@ -293,7 +299,7 @@ POKAZATELJI: dict[str, dict[str, str]] = {
         "bidders. The law allows this only in special cases, e.g. urgency or when only one "
         "bidder can do the job.",
         "napomena": "Share of the value of contracts from the negotiated procedure without prior "
-        "publication in the total value of contracts in the same five years.",
+        "publication in the total value of contracts in the same five years. " + NABAVA_NEPOTPUNO,
     },
 }
 
@@ -414,7 +420,7 @@ SERIJE = {
     "javna_nabava": {
         "naziv": "Public procurement contracts",
         "napomena": "Value of contracts of the city, municipality or county administration by "
-        "year of signing (EOJN RH contract register).",
+        "year of signing (EOJN RH contract register). " + NABAVA_NEPOTPUNO,
     },
 }
 

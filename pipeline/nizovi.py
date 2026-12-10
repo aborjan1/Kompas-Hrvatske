@@ -13,6 +13,7 @@ from __future__ import annotations
 import citaci
 import pandas as pd
 from nazivi import uskladi
+from pokazatelji import NABAVA_NEPOTPUNO
 
 _PO_ST_EUR = {"mnozitelj": 1, "jedinica": "EUR po stanovniku"}
 _NA_1000 = {"mnozitelj": 1000, "jedinica": "na 1.000 stanovnika"}
@@ -148,7 +149,7 @@ def izracunaj(jls: pd.DataFrame, pr: dict, nab: dict | None = None) -> dict:
             "Ugovori javne nabave", "nabava", "EUR", 0, _PO_ST_EUR, "eojn-ugovori",
             nab["godine"], razine_sve,
             "Vrijednost ugovora uprave grada, općine ili županije po godini potpisivanja "
-            "(registar ugovora EOJN RH).",
+            "(registar ugovora EOJN RH). " + NABAVA_NEPOTPUNO,
         )  # fmt: skip
         upisi("javna_nabava", pd.DataFrame(nab["nizovi"]).T)
 
