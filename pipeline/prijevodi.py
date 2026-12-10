@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import re
 
+import postavke
+
 TEME = {
     "ljudi": "People",
     "novac": "Money",
@@ -457,11 +459,7 @@ NABAVA_NAPOMENA = (
     "all its cities and municipalities. Amounts in EUR, kuna converted at 7.5345."
 )
 
-EU_POZIVI_NAPOMENA = (
-    "Indicative plans of calls for 2026 (Competitiveness and Cohesion, Integrated Territorial "
-    "Programme: October 2026; Efficient Human Resources: 3rd amendment). Eligibility is inferred "
-    "from the text of the plan; the exact conditions are in the call."
-)
+EU_POZIVI_NAPOMENA = postavke.EU_POZIVI_NAPOMENA["en"]  # izdanje plana: pipeline/postavke.py
 
 EU_PROGRAMI = {
     "PKK": "Competitiveness and Cohesion Programme 2021–2027",

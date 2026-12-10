@@ -9,7 +9,8 @@ dobavljačima, vrijednošću ugovora i vrstom postupka.
     „Općina Fažana”, „Zagrebačka županija”); njihove ustanove i trgovačka društva (vrtići,
     komunalna poduzeća, bolnice) imaju vlastite naručitelje i ovdje se ne zbrajaju;
   * vrijednost ugovora u eurima (ugovori u kunama preračunati tečajem 7,5345);
-  * godina = godina potpisivanja ugovora; koristimo 2018.–2023., jer od listopada 2024.
+  * godina = godina potpisivanja ugovora; razdoblje je u postavke.py (NABAVA_PRVA,
+    NABAVA_ZADNJA, danas 2018.–2023.), jer od listopada 2024.
     (prelazak na novi EOJN) registar u ovoj objavi nije potpun: mjesečni broj ugovora pada
     na četvrtinu i manje;
   * po županiji: uprava županije i svi njezini gradovi i općine, kao kod proračuna; država:
@@ -33,10 +34,11 @@ from collections import defaultdict
 
 import citaci
 import pandas as pd
+import postavke
 from nazivi import kljuc, sifra_zupanije, uskladi
 
 KUNA_PO_EURU = 7.5345
-PRVA, ZADNJA = 2018, 2023
+PRVA, ZADNJA = postavke.NABAVA_PRVA, postavke.NABAVA_ZADNJA
 RAZDOBLJE = 5  # godina za pokazatelje (2019.–2023.)
 DOBAVLJACA = 8  # najvećih dobavljača po području
 VEZA = 6  # drugih gradova i općina po dobavljaču

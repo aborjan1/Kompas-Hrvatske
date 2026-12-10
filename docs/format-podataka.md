@@ -22,7 +22,7 @@ Sve datoteke nalaze se u `web/public/data/` i nastaju naredbom `python pipeline/
 | `proracuni.json` | Proračuni 2019.–2025. i rashodi po namjeni (grafovi teme Novac) | Rafael |
 | `nizovi.json` | Vremenski nizovi za grafove tema Ljudi, Porezi, Imovina i Nabava | Rafael |
 | `nabava.json` | Najveći dobavljači i graf veza u javnoj nabavi, po području | Rafael |
-| `eu-pozivi.json` | Planirani EU pozivi za 2026. s ulogom gradova, općina i županija | Rafael |
+| `eu-pozivi.json` | Planirani EU pozivi (godina plana u polju `godina`) s ulogom gradova, općina i županija | Rafael |
 | `uvidi.json` | „Što je neobično ovdje”: odstupanja svakog grada i općine od istog tipa | Rafael |
 | `en.json` | Engleski tekstovi za sučelje (prekidač HR / EN) | Rafael |
 | `gradovi/…` | Prikaz Zagreba (17 gradskih četvrti, slojevi točaka) i Rijeke (proračun, prostori) | Boro, Rafael |
@@ -335,11 +335,12 @@ Za graf veza u temi Nabava (`pipeline/nabava.py`, registar ugovora EOJN RH):
 
 ## `eu-pozivi.json`
 
-Planirani EU pozivi za 2026. u kojima mogu sudjelovati gradovi, općine ili županije
-(`pipeline/eu_pozivi.py`):
+Planirani EU pozivi iz godišnjih planova objave u kojima mogu sudjelovati gradovi, općine ili
+županije (`pipeline/eu_pozivi.py`):
 
 ```json
 {
+  "godina": 2026,
   "pozivi": [
     {
       "id": "PKK-2", "program": "PKK",
@@ -354,6 +355,10 @@ Planirani EU pozivi za 2026. u kojima mogu sudjelovati gradovi, općine ili žup
 }
 ```
 
+- `godina`: godina planova (`EU_POZIVI_GODINA` u `pipeline/postavke.py`); sučelje je piše uz
+  naslov panela.
+- `izvor`: id plana u `data/sources.csv`. U `meta.json` sva tri plana su jedan zbirni izvor
+  `eu-pozivi` (bez godine), s planovima u `dijelovi`.
 - `jls` i `zupanija`: uloga gradova i općina odnosno županija (`prijavitelj`, `partner` ili
   `null`).
 - `imenovani`: šifre gradova i općina kojima je poziv namijenjen po imenu.

@@ -1,9 +1,10 @@
 """Planirani EU pozivi za gradove, općine i županije (web/public/data/eu-pozivi.json).
 
 Izvor su indikativni planovi objave poziva Ministarstva regionalnoga razvoja i fondova EU za
-2026.: Program Konkurentnost i kohezija (PKK), Integrirani teritorijalni program (ITP) i
-Program Učinkoviti ljudski potencijali (ULJP). Svaki redak plana je jedan poziv s nazivom,
-područjem, vrstom postupka, prihvatljivim prijaviteljima, iznosom i okvirnim datumima.
+godinu EU_POZIVI_GODINA iz postavke.py: Program Konkurentnost i kohezija (PKK), Integrirani
+teritorijalni program (ITP) i Program Učinkoviti ljudski potencijali (ULJP). Svaki redak plana
+je jedan poziv s nazivom, područjem, vrstom postupka, prihvatljivim prijaviteljima, iznosom i
+okvirnim datumima.
 
 Za svaki poziv iz teksta zaključujemo:
   * smije li se prijaviti **grad ili općina** i/ili **županija**, kao prijavitelj ili kao
@@ -27,6 +28,7 @@ from datetime import date
 
 import citaci
 import pandas as pd
+import postavke
 from nazivi import kljuc, sifra_zupanije
 
 # NUTS 2 regije (HR NUTS 2021) → županije
@@ -132,7 +134,8 @@ def _podrucje(tekst: str, jed: _Jedinice) -> tuple[list[str] | None, list[str]]:
 def _redovi() -> list[dict]:
     """Svi pozivi iz tri plana u istom obliku."""
     out = []
-    for sid, program in (("eu-pozivi-pkk-2026", "PKK"), ("eu-pozivi-itp-2026", "ITP")):
+    for program in ("PKK", "ITP"):
+        sid = postavke.EU_POZIVI[program]
         put = citaci.nadji(sid, ".xlsx")
         t = pd.read_excel(put, 0, header=None, dtype=str, engine="calamine").fillna("")
         zag = next(i for i in range(len(t)) if t.iloc[i, 0].strip().startswith("Redni broj"))
@@ -154,7 +157,7 @@ def _redovi() -> list[dict]:
                     "izvor": sid,
                 }
             )
-    put = citaci.nadji("eu-pozivi-uljp-2026", ".xlsx")
+    put = citaci.nadji(postavke.EU_POZIVI["ULJP"], ".xlsx")
     for list_ in pd.ExcelFile(put, engine="calamine").sheet_names:
         t = pd.read_excel(put, list_, header=None, dtype=str, engine="calamine").fillna("")
         zag = next(i for i in range(len(t)) if t.iloc[i, 0].strip().startswith("Br."))
@@ -173,7 +176,7 @@ def _redovi() -> list[dict]:
                     "iznos": citaci.broj(r[10]),
                     "pocetak": r[15],
                     "kraj": "",  # plan ULJP-a daje datum objave rezultata, ne kraj poziva
-                    "izvor": "eu-pozivi-uljp-2026",
+                    "izvor": postavke.EU_POZIVI["ULJP"],
                 }
             )
     return out
@@ -238,8 +241,8 @@ def izracunaj(jls: pd.DataFrame) -> dict:
     pozivi.sort(key=lambda p: (p["pocetak"] or "9999", p["naziv"]))
     return {
         "azurirano": date.today().isoformat(),
-        "napomena": "Indikativni planovi objave poziva za 2026. (PKK, ITP: listopad 2026.; ULJP: "
-        "III. izmjena). Prihvatljivost je zaključena iz teksta plana; točni uvjeti su u pozivu.",
+        "godina": postavke.EU_POZIVI_GODINA,
+        "napomena": postavke.EU_POZIVI_NAPOMENA["hr"],
         "ukupno_poziva": len(pozivi) + bez_uloge,
         "bez_lokalne_samouprave": bez_uloge,
         "pozivi": pozivi,

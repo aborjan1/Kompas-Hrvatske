@@ -199,6 +199,6 @@ def test_izvori_u_sources_csv(meta):
         redovi = list(csv.DictReader(f))
     ids = [r["id"] for r in redovi]
     assert len(ids) == len(set(ids)), "dupli id u sources.csv"
-    zbirni = {"hbor-esif", "eu-2021-2027", "eu-pozivi-2026", "natural-earth-admin1"}
+    zbirni = {"hbor-esif", "eu-2021-2027", "eu-pozivi", "natural-earth-admin1"}
     for sid in meta["izvori"]:
         assert sid in ids or sid in zbirni, f"izvor {sid} nije u sources.csv"

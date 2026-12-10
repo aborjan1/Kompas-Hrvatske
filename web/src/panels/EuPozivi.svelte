@@ -1,5 +1,5 @@
 <script>
-  // "EU calls for you": planned and open EU calls for 2026 in which the selected city,
+  // "EU calls for you": planned and open EU calls of the plan year in which the selected city,
   // municipality or county can take part (eu-pozivi.json), and how much similar
   // municipalities have already contracted from EU funds 2021–2027 (jls.json).
   import { view } from '../state.js';
@@ -7,7 +7,7 @@
   import { euPozivi, stanje, ucitajEuPozive } from '../data/euPozivi.js';
   import { formatVrijednost } from '../data/format.js';
   import { TEME_POKAZATELJI } from '../data/teme.js';
-  import { engleski, t } from '../jezik.js';
+  import { engleski, god, t } from '../jezik.js';
 
   $effect(() => ucitajEuPozive());
 
@@ -79,7 +79,7 @@
   <section class="graf" aria-labelledby="eu-pozivi-naslov">
     <h3 id="eu-pozivi-naslov">
       {prikaz.jls ? t('EU pozivi za grad ili općinu', 'EU calls for this city or municipality') : t('EU pozivi za županiju', 'EU calls for this county')}
-      <span class="godina">{t('2026.', '2026')}</span>
+      <span class="godina">{god($euPozivi.podaci.godina)}</span>
     </h3>
     {#if prikaz.usporedba}
       <p class="usporedba" class:upozorenje={prikaz.usporedba.manje}>
