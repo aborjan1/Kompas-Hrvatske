@@ -34,6 +34,7 @@ import gradovi  # noqa: E402
 import granice  # noqa: E402
 import nabava  # noqa: E402
 import nizovi  # noqa: E402
+import postavke  # noqa: E402
 import prijevodi  # noqa: E402
 import proracuni  # noqa: E402
 import sifrarnik  # noqa: E402
@@ -61,10 +62,11 @@ ZBIRNI_IZVORI = {
             "hbor-ruralni-obrtna",
         ],
     },
-    "eu-pozivi-2026": {
-        "naziv": "Indikativni planovi objave EU poziva za 2026. (PKK, ITP, ULJP)",
+    "eu-pozivi": {
+        "naziv": f"Indikativni planovi objave EU poziva za {postavke.EU_POZIVI_GODINA}. "
+        f"({', '.join(postavke.EU_POZIVI)})",
         "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
-        "dijelovi": ["eu-pozivi-pkk-2026", "eu-pozivi-itp-2026", "eu-pozivi-uljp-2026"],
+        "dijelovi": list(postavke.EU_POZIVI.values()),
     },
     "eu-2021-2027": {
         "naziv": "Popisi operacija EU programa 2021.–2027. (PKK, ITP, ULJP)",
@@ -172,7 +174,7 @@ def zupanije_i_drzava(godine: dict) -> pd.DataFrame:
     t["hbor_krediti"] = hb.groupby("zupanija")["iznos_eur"].sum()
     t.loc[ZUPANIJE.keys(), "hbor_krediti"] = t.loc[list(ZUPANIJE), "hbor_krediti"].fillna(0)
     t.loc["HR", "hbor_krediti"] = hb["iznos_eur"].sum()
-    godine["hbor_krediti"] = "2018.–2023."
+    godine["hbor_krediti"] = postavke.HBOR_RAZDOBLJE
     print(f"  HBOR ESIF krediti ({len(hb)} korisnika)")
 
     try:
@@ -514,7 +516,7 @@ def main() -> None:
         f"(gradovi, općine, županije), {nab['razdoblje']}"
     )
 
-    korak("2. Planirani EU pozivi za 2026.")
+    korak(f"2. Planirani EU pozivi za {postavke.EU_POZIVI_GODINA}.")
     pozivi = eu_pozivi.izracunaj(jls)
     eu_pozivi.provjeri(pozivi)
     print(
@@ -604,7 +606,7 @@ def main() -> None:
         ),
         "teme": TEME,
         "pokazatelji": pokazatelji,
-        "izvori": meta_izvori({d["izvor"] for d in POKAZATELJI.values()} | {"eu-pozivi-2026"}, dgu),
+        "izvori": meta_izvori({d["izvor"] for d in POKAZATELJI.values()} | {"eu-pozivi"}, dgu),
         "tipologija": tip["meta"],
     }
     spremi_json("meta.json", meta)

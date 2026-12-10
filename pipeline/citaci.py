@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 import pandas as pd
+import postavke
 from nazivi import kljuc, sifra_zupanije
 
 KORIJEN = Path(__file__).resolve().parent.parent
@@ -164,7 +165,7 @@ def place_zupanije() -> tuple[pd.DataFrame, str]:
     Od 2024. DZS plaće po županijama objavljuje iz JOPPD-a u listu 9.4.9.;
     uzimamo stupac "Ø <godina>." i redak "Ukupno" svake županije.
     """
-    t = excel(nadji("dzs-place", "pregled-po-zupanijama"), "9.4.9. NKD 2025.")
+    t = excel(nadji("dzs-place", "pregled-po-zupanijama"), postavke.PLACE_LIST)
     zag = red_s(t, "Županija")
     godisnji = [(j, v) for j, v in enumerate(t.iloc[zag]) if re.fullmatch(r"Ø\s*\d{4}\.?\s*", v)]
     if not godisnji:
@@ -174,11 +175,10 @@ def place_zupanije() -> tuple[pd.DataFrame, str]:
     return _tablica_zupanija(t, 0, {"prosjecna_neto_placa": j}), _godina(zaglavlje)
 
 
-def zaposleni_zupanije(godina: str = "2024") -> tuple[pd.DataFrame, str]:
+def zaposleni_zupanije(godina: str = postavke.ZAPOSLENI_GODINA) -> tuple[pd.DataFrame, str]:
     """Ukupno zaposleni po županijama, stanje 31. ožujka (administrativni izvori).
 
-    Namjerno 2024., a ne 2025.: u 2025. DZS je promijenio obradu i serija ima lom
-    (npr. Grad Zagreb pada s 472.598 na 377.586, a Zagrebačka raste za 32 %).
+    Godina je postavke.ZAPOSLENI_GODINA; ondje piše zašto nije zadnja objavljena.
     """
     t = excel(nadji("dzs-place", "pregled-po-zupanijama"), "9.4.8.")
     zag = red_s(t, "Županija")
@@ -242,7 +242,7 @@ KUNA_PO_EURU = 7.5345  # fiksni tečaj konverzije
 def _dohodak_datoteka() -> Path:
     put = nadji("pu-porez-dohodak", "neto-dohodak")
     for p in sorted((RAW / "pu-porez-dohodak").glob("*neto-dohodak*")):
-        if "2022_2025" in p.name or p.stat().st_size > put.stat().st_size:
+        if postavke.DOHODAK_DATOTEKA in p.name or p.stat().st_size > put.stat().st_size:
             put = p
     return put
 
@@ -624,7 +624,7 @@ def porezne_stope_jls() -> tuple[pd.DataFrame, str]:
     )
 
     # Usporedba s prošlom godinom: isti redoslijed redaka, ali bez šifre – provjeri nazive
-    u = pd.read_excel(nadji(mapa, "usporedba-2025"), dtype=str, engine="calamine")
+    u = pd.read_excel(nadji(mapa, postavke.STOPE_USPOREDBA), dtype=str, engine="calamine")
     if (u.iloc[:, 1].str.strip().values != t.iloc[:, 2].str.strip().values).any():
         raise ValueError("Usporedba stopa: redoslijed gradova/općina se ne poklapa s tablicom")
     df["promjena_stope_niza"] = ((u.iloc[:, 2].map(broj) - u.iloc[:, 4].map(broj)) * 100).round(2)
