@@ -73,22 +73,41 @@ export function datumTekst(d) {
   return dan ? `${Number(dan)}. ${Number(m)}. ${g}.` : `${MJESECI[Number(m) - 1]} ${g}.`;
 }
 
+/** The local calendar day as "2026-12-10" (not UTC: a call is open until the end of its last day here). */
+function lokalniDan(datum) {
+  const dd = (n) => String(n).padStart(2, '0');
+  return `${datum.getFullYear()}-${dd(datum.getMonth() + 1)}-${dd(datum.getDate())}`;
+}
+
 /**
  * Where the call stands today: open, coming, or closed (closed calls are hidden).
- * A month-only start counts from the first of the month.
+ * A month-only start counts from the first of the month. A call is open until the end of
+ * its closing day, in local time. A call without a closing date is never "open": the plan
+ * gives only when it should be published, so once that month (or day) has passed without
+ * a closing date it counts as closed.
  * @param {Poziv} p
  * @param {Date} danas
  */
 export function stanje(p, danas = new Date()) {
-  const dan = danas.toISOString().slice(0, 10);
+  const dan = lokalniDan(danas);
   const pocetak = p.pocetak && (p.pocetak.length === 7 ? `${p.pocetak}-01` : p.pocetak);
   const kraj = p.kraj && (p.kraj.length === 7 ? `${p.kraj}-31` : p.kraj);
   const d = (x) => datumTekst(x);
   if (kraj && kraj < dan) return { kod: 'zatvoren', tekst: t(`Zatvoren ${d(p.kraj)}`, `Closed ${d(p.kraj)}`) };
-  if (p.samo_mjesec && !kraj) {
-    return { kod: 'planiran', tekst: t(`Objava planirana: ${d(p.pocetak)}`, `Planned for ${d(p.pocetak)}`) };
+  if (!kraj) {
+    // Month-only: still "planned" during that month; exact day: "opens" up to and on that day.
+    const proslo = p.pocetak ? (p.pocetak.length === 7 ? p.pocetak < dan.slice(0, 7) : p.pocetak < dan) : false;
+    if (!p.pocetak || proslo) {
+      return {
+        kod: 'zatvoren',
+        tekst: t(`Planirana objava prošla: ${d(p.pocetak)}`, `Planned publication passed: ${d(p.pocetak)}`),
+      };
+    }
+    if (p.samo_mjesec) {
+      return { kod: 'planiran', tekst: t(`Objava planirana: ${d(p.pocetak)}`, `Planned for ${d(p.pocetak)}`) };
+    }
+    return { kod: 'uskoro', tekst: t(`Otvara se ${d(p.pocetak)}`, `Opens ${d(p.pocetak)}`) };
   }
   if (pocetak && pocetak > dan) return { kod: 'uskoro', tekst: t(`Otvara se ${d(p.pocetak)}`, `Opens ${d(p.pocetak)}`) };
-  if (kraj) return { kod: 'otvoren', tekst: t(`Otvoren do ${d(p.kraj)}`, `Open until ${d(p.kraj)}`) };
-  return { kod: 'otvoren', tekst: t('Otvoren', 'Open') };
+  return { kod: 'otvoren', tekst: t(`Otvoren do ${d(p.kraj)}`, `Open until ${d(p.kraj)}`) };
 }
