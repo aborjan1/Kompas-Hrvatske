@@ -22,11 +22,11 @@
    *   visinaRetka?: number, onodaberi: (red: Redak) => void }} */
   let { redovi, odabrani, boja, naslov, visinaRetka = 13, onodaberi } = $props();
 
-  const NEUTRALNA = '#d6d5d1';
+  const NEUTRALNA = '#3a4152';
   // Chart.js gives the labels at most half the chart width (~129px in the panel), so
   // the longest county names are cut; the tooltip and the hidden table have them whole.
   const MAX_OZNAKA = 20;
-  const NEUTRALNA_HOVER = '#b9b8b2';
+  const NEUTRALNA_HOVER = '#454d61';
   const bojaTeksta = (ime) => getComputedStyle(document.documentElement).getPropertyValue(ime).trim();
 
   /** @type {HTMLCanvasElement | undefined} */

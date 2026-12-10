@@ -156,13 +156,17 @@
     font-size: 13px;
   }
 
-  button:hover:not(:disabled) {
+  button:hover:not(:disabled, [aria-pressed='true']) {
     background: rgba(0, 0, 0, 0.05);
   }
 
   button[aria-pressed='true'] {
     background: var(--boja-teme, var(--kh-naglasak));
     color: #fff;
+  }
+
+  .mjera button[aria-pressed='true'] {
+    color: var(--kh-ploca);
   }
 
   /* EU flag colours, matching the circles on the map. */

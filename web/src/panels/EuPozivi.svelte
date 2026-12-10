@@ -61,7 +61,7 @@
       naziv: podrucje.naziv,
       jls,
       napomena: d.napomena,
-      boja: TEME_POKAZATELJI[$view.tema].boje[3],
+      boja: TEME_POKAZATELJI[$view.tema].boje[2],
     };
   });
 
