@@ -77,6 +77,56 @@ Svaki push na granu `main` automatski builda aplikaciju i objavljuje je na
 na objavljenoj stranici čita se iz GitHub tajne `VITE_MAPBOX_TOKEN` i ograničen je na tu
 adresu. Uz to se pri svakom pushu pokreću provjere podataka (`.github/workflows/podaci.yaml`).
 
+## Mjesečno osvježavanje
+
+Workflow „Osvježavanje podataka” (`.github/workflows/osvjezavanje.yaml`) pokreće se sam
+5. u mjesecu. Preuzme sve aktivne izvore iz `data/sources.csv` (33 s Portala preko CKAN
+API-ja i 13 s izravnih poveznica), pokrene `build.py`, `popis_izvora.py` i `pytest`, i otvori
+PR s grane `osvjezavanje-podataka`. Ako padne ijedan korak, PR se ne otvara; dnevnik
+preuzimanja tada je u prilogu pokretanja (`dnevnik-preuzimanja`). Novo pokretanje ažurira
+isti PR. Tajne ne trebaju, jer su Sudski registar i SRDI isključeni (`aktivno = ne`).
+
+Provjere (`Podaci`, `Web`) se na tom PR-u ne pokreću same, jer PR otvara GitHub Actions.
+Pokrenu se kad PR zatvoriš i ponovno otvoriš.
+
+**Ručno pokretanje:** Actions → „Osvježavanje podataka” → Run workflow, ili:
+
+```powershell
+gh workflow run osvjezavanje.yaml
+```
+
+**Izvori koje treba ručno zamijeniti.** Kod 10 izvora izdanje je u imenu datoteke, pa za novo
+izdanje treba zamijeniti poveznicu u `data/sources.csv`:
+
+| Kada | Izvori |
+| --- | --- |
+| tromjesečno | `eu-pkk-2021-2027`, `eu-itp-2021-2027`, `eu-uljp-2021-2027` |
+| kod izmjene plana poziva | `eu-pozivi-pkk-2026`, `eu-pozivi-itp-2026`, `eu-pozivi-uljp-2026` |
+| godišnje | `dzs-bdp-regije`, `dzs-procjena-stanovnistva`, `dzs-prirodno-kretanje` (priopćenja DZS-a), `mfin-lokalni-proracuni` (ZIP) |
+
+Skupovi Zagreba s godinom u id-u (`zg-proracun-2026`, `zg-kapitalna-2024`) za novu godinu
+trebaju novi redak.
+
+**Isključen posao.** GitHub u javnom repozitoriju isključi zakazani posao nakon 60 dana bez
+aktivnosti u repozitoriju. Provjera:
+
+```powershell
+gh workflow list --all
+```
+
+Ako uz „Osvježavanje podataka” piše `disabled_inactivity`, uključi ga u Actions →
+„Osvježavanje podataka” → „Enable workflow”, ili:
+
+```powershell
+gh workflow enable osvjezavanje.yaml
+```
+
+**Obavijest o padu.** E-mail o padu zakazanog posla dobiva onaj tko je zadnji mijenjao
+`cron` u `osvjezavanje.yaml`.
+
+Da bi workflow mogao otvoriti PR, vlasnik repozitorija jednom uključi Settings → Actions →
+General → Workflow permissions → „Allow GitHub Actions to create and approve pull requests”.
+
 ## Česti problemi
 
 | Poruka ili simptom | Uzrok i rješenje |

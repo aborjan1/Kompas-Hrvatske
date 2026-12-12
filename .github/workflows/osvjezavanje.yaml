@@ -1,0 +1,82 @@
+# Jednom mjesečno preuzima sve izvore iznova, gradi podatke za kartu i otvara (ili ažurira)
+# PR s grane osvjezavanje-podataka. Upute: docs/pokretanje.md, „Mjesečno osvježavanje”.
+name: Osvježavanje podataka
+
+on:
+  schedule:
+    - cron: "0 5 5 * *" # 5. u mjesecu u 5:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: osvjezavanje-podataka
+  cancel-in-progress: false
+
+jobs:
+  osvjezavanje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Instalacija
+        run: pip install -e ".[dev]"
+
+      # Bez cachea za data/raw/: download.py preskače datoteke koje već postoje.
+      - name: Preuzimanje izvora
+        run: python pipeline/download.py
+
+      - name: Obrada
+        run: python pipeline/build.py
+
+      - name: Popis izvora (docs/izvori-podataka.md)
+        run: python pipeline/popis_izvora.py
+
+      - name: Testovi i provjera podataka za kartu (pytest)
+        run: pytest -v
+
+      - name: Dnevnik preuzimanja kad nešto padne
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dnevnik-preuzimanja
+          path: data/raw/_dnevnik.csv
+          if-no-files-found: ignore
+
+      - name: Datum
+        id: datum
+        run: echo "danas=$(TZ=Europe/Zagreb date '+%-d. %-m. %Y.')" >> "$GITHUB_OUTPUT"
+
+      - name: PR s osvježenim podacima
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: osvjezavanje-podataka
+          delete-branch: true
+          commit-message: "Mjesečno osvježavanje podataka (${{ steps.datum.outputs.danas }})"
+          title: "Osvježeni podaci ${{ steps.datum.outputs.danas }}"
+          add-paths: |
+            web/public/data
+            data/sources.csv
+            data/areas.csv
+            data/obrada
+            docs/izvori-podataka.md
+          body: |
+            Automatsko mjesečno osvježavanje (`.github/workflows/osvjezavanje.yaml`).
+            Preuzeti su svi aktivni izvori iz `data/sources.csv`, zatim su pokrenuti
+            `build.py`, `popis_izvora.py` i `pytest`, i sve je prošlo.
+
+            **Provjere se pokreću kad PR zatvoriš i ponovno otvoriš.** PR koji otvori
+            GitHub Actions sam ne pokreće druge workflowe (`Podaci`, `Web`).
+
+            Prije spajanja pogledaj datume izdanja u `docs/izvori-podataka.md`. Izvori s
+            izdanjem u imenu datoteke ne osvježavaju se sami; popis je u `docs/pokretanje.md`,
+            odjeljak „Mjesečno osvježavanje”.
