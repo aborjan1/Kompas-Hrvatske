@@ -28,8 +28,9 @@ dependencies = [
 [project.optional-dependencies]
 # Alati za razvoj
 dev = [
-    "ruff==0.17.6",  # provjera i formatiranje koda
-    "pytest==9.2.0", # testovi (python -m pytest)
+    "ruff==0.17.6",      # provjera i formatiranje koda
+    "pytest==9.2.0",     # testovi (python -m pytest)
+    "pytest-cov==7.1.0", # pokrivenost obrade testovima (pytest --cov=pipeline)
 ]
 
 [tool.setuptools]
