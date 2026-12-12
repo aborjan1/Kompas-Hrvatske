@@ -22,3 +22,6 @@ Thumbs.db
 
 # pip install -e . (pyproject.toml)
 *.egg-info/
+
+# pytest --cov (pytest-cov)
+.coverage

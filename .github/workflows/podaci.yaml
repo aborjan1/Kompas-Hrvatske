@@ -35,4 +35,4 @@ jobs:
           ruff format --check pipeline tests
 
       - name: Testovi i provjera podataka za kartu (pytest)
-        run: pytest -v
+        run: pytest -v --cov=pipeline --cov-fail-under=50
