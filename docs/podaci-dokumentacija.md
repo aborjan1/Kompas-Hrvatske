@@ -518,7 +518,7 @@ Potreban je Python 3.12 (Windows, PowerShell):
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r pipeline/requirements.txt
+pip install -e ".[dev]"
 
 python pipeline/download.py   # preuzimanje svih izvora u data/raw/ (oko 1 GB, 10–20 min)
 python pipeline/build.py      # obrada i provjere (1–2 min) → web/public/data/

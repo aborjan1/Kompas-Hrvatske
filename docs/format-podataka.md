@@ -51,7 +51,7 @@ može dugo čuvati, a brojke se mijenjaju pri svakom pokretanju obrade.
 ```json
 {
   "verzija_formata": 1,
-  "generirano": "2026-10-27T20:30:00+00:00",
+  "generirano": "2026-12-10",
   "probni_podaci": false,
   "probne_granice": true,
   "napomene": ["Granice županija su probne (Natural Earth) …"],
@@ -108,6 +108,9 @@ može dugo čuvati, a brojke se mijenjaju pri svakom pokretanju obrade.
   „javno objavljeno”. `dopunski: true` znači da skup nije s Portala otvorenih podataka nego sa
   službenih stranica tijela javne vlasti – takve izvore treba vidljivo odvojiti (npr. oznaka
   „dopunski izvor”).
+- `generirano` je datum najnovijeg preuzimanja izvora (najveći `preuzeto` u `izvori`), a ne
+  vrijeme pokretanja obrade, pa build bez novih podataka ne mijenja nijednu datoteku. Ostale
+  datoteke nemaju polje `generirano`.
 - `napomene` su općenite napomene o podacima (npr. da su granice probne).
 
 ### Pokazatelji
@@ -188,7 +191,6 @@ Svako područje ima isti oblik. `drzava.json` je jedan takav zapis, a `zupanije.
 
 ```json
 {
-  "generirano": "2026-10-27T20:30:00+00:00",
   "podrucja": {
     "05": {
       "sifra": "05",

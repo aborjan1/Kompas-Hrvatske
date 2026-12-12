@@ -29,8 +29,7 @@ import requests
 import shapely
 from shapely.geometry import MultiPolygon, Polygon
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from zupanije import ZUPANIJE  # noqa: E402
+from pipeline.zupanije import ZUPANIJE
 
 KORIJEN = Path(__file__).resolve().parent.parent
 IZLAZ = KORIJEN / "web" / "public" / "data"

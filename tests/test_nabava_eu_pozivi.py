@@ -1,9 +1,9 @@
 """Javna nabava (naručitelji iz EOJN-a) i EU pozivi (uloga lokalne samouprave iz teksta plana)."""
 
-import eu_pozivi
-import nabava
 import pandas as pd
 import pytest
+
+from pipeline import eu_pozivi, nabava
 
 JLS = pd.DataFrame(
     [

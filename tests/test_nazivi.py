@@ -1,7 +1,8 @@
 """Usklađivanje naziva: greške pronađene u stvarnim izvorima ne smiju se vratiti."""
 
 import pytest
-from nazivi import kljuc, sifra_zupanije, uskladi
+
+from pipeline.nazivi import kljuc, sifra_zupanije, uskladi
 
 
 @pytest.mark.parametrize(

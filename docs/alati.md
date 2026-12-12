@@ -1,7 +1,7 @@
 # Kompas Hrvatske – alati
 
 Popis alata korištenih za izradu rješenja, s licencama, kako traže pravila Datathona.
-Verzije su one iz `web/package.json` i `pipeline/requirements.txt`.
+Verzije su one iz `web/package.json` i `pyproject.toml` (obrada, prikvačene na točne verzije).
 
 ## Web aplikacija
 

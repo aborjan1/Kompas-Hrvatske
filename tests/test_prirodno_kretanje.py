@@ -1,9 +1,10 @@
 """Čitač prirodnog kretanja (citaci.prirodno_kretanje) na maloj tablici u obliku lista T3
 DZS-ova priopćenja. Ne treba data/raw ni mrežu."""
 
-import citaci
 import pandas as pd
 import pytest
+
+from pipeline import citaci
 
 ZAGLAVLJE = [
     ["", "", "", "", "", "", "", "", "", ""],

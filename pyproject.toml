@@ -1,0 +1,36 @@
+# Kompas Hrvatske – obrada podataka (pipeline/) kao Python paket.
+# Instalacija iz korijena repozitorija:  pip install -e ".[dev]"
+# Verzije su prikvačene (==), da ista naredba svaki put instalira iste pakete. Uzete su iz
+# zadnjeg zelenog pokretanja provjere „Podaci” na GitHubu (10. 12. 2026.).
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kompas-hrvatske"
+version = "1.0.0"
+description = "Obrada otvorenih podataka javnog sektora za kartu Kompas Hrvatske"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "pandas==3.1.2",           # tablice: čitanje, čišćenje, spajanje
+    "python-calamine==0.10.0", # brzo čitanje .xlsx i .xls datoteka
+    "openpyxl==3.1.5",         # pisanje .xlsx (ako zatreba)
+    "geopandas==1.2.1",        # granice i točke (povlači shapely, pyproj, pyogrio)
+    "requests==2.34.2",        # preuzimanje s portala i API-ja
+    "python-dotenv==1.2.4",    # API ključevi iz datoteke .env
+    "pdfplumber==0.11.11",     # čitanje tablica iz PDF priopćenja DZS-a
+    "scikit-learn==1.10.0",    # tipologija gradova i općina (k-means)
+]
+
+[project.optional-dependencies]
+# Alati za razvoj
+dev = [
+    "ruff==0.17.6",  # provjera i formatiranje koda
+    "pytest==9.2.0", # testovi (python -m pytest)
+]
+
+[tool.setuptools]
+packages = ["pipeline"]

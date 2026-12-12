@@ -1,8 +1,9 @@
 """Čitanje brojeva i iznosa iz hrvatskih tablica i tekstova."""
 
-import gradovi
 import pytest
-from citaci import _lokacije, _najvise, broj
+
+from pipeline import gradovi
+from pipeline.citaci import _lokacije, _najvise, broj
 
 
 @pytest.mark.parametrize(

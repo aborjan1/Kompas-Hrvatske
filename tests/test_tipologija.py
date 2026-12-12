@@ -2,7 +2,8 @@
 
 import numpy as np
 import pandas as pd
-import tipologija
+
+from pipeline import tipologija
 
 # Profil svakog tipa: (stanovnika, dohodak po st., udio pomoći %, prihodi po st., dob)
 PROFILI = {
