@@ -21,6 +21,8 @@ jobs:
   osvjezavanje:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1" # dnevnik u Actions vidi se odmah, ne u komadima
     steps:
       - uses: actions/checkout@v4
 
@@ -34,8 +36,10 @@ jobs:
         run: pip install -e ".[dev]"
 
       # Bez cachea za data/raw/: download.py preskače datoteke koje već postoje.
+      # Poslužitelji Rijeke ne puštaju GitHub Actions (svaka veza istekne), pa se Rijeka
+      # preskače; build.py tada zadrži postojeće gradovi/rijeka/. Rijeka se osvježava lokalno.
       - name: Preuzimanje izvora
-        run: python pipeline/download.py
+        run: python pipeline/download.py --osim ri-proracun,ri-prostori-zakup,ri-eu-projekti
 
       - name: Obrada
         run: python pipeline/build.py
@@ -47,7 +51,7 @@ jobs:
         run: pytest -v
 
       - name: Dnevnik preuzimanja kad nešto padne
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@v4
         with:
           name: dnevnik-preuzimanja

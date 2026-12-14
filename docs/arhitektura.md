@@ -205,7 +205,7 @@ Rješenje je napravljeno tako da se uz razumne prilagodbe uključi u postojeće 
 
 | Ograničenje danas | Daljnji razvoj |
 | --- | --- |
-| Osvježavanje se pokreće samo jednom mjesečno (`osvjezavanje.yaml`), a 10 izvora s izdanjem u imenu datoteke treba ručno zamijeniti u `sources.csv` | provjera novih izdanja na stranicama izdavatelja i obavijest kad se izvor promijeni |
+| Osvježavanje se pokreće samo jednom mjesečno (`osvjezavanje.yaml`); 10 izvora s izdanjem u imenu datoteke treba ručno zamijeniti u `sources.csv`, a Rijeka se osvježava lokalno jer njeni poslužitelji ne puštaju GitHub Actions | provjera novih izdanja na stranicama izdavatelja i obavijest kad se izvor promijeni |
 | Pokazatelji gradova i općina ograničeni su na ono što izdavatelji objavljuju po JLS (npr. plaće i nezaposlenost samo po županijama) | novi izvori kad budu objavljeni (DZS po gradovima, HZZ po JLS) |
 | Vremenski nizovi samo za proračune | nizovi za sve pokazatelje i usporedba kroz godine na karti |
 | Gradski prikaz samo za Zagreb i Rijeku | isti obrazac za ostale gradove koji objavljuju podatke po četvrtima |

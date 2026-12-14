@@ -80,9 +80,9 @@ adresu. Uz to se pri svakom pushu pokreću provjere podataka (`.github/workflows
 ## Mjesečno osvježavanje
 
 Workflow „Osvježavanje podataka” (`.github/workflows/osvjezavanje.yaml`) pokreće se sam
-5. u mjesecu. Preuzme sve aktivne izvore iz `data/sources.csv` (33 s Portala preko CKAN
-API-ja i 13 s izravnih poveznica), pokrene `build.py`, `popis_izvora.py` i `pytest`, i otvori
-PR s grane `osvjezavanje-podataka`. Ako padne ijedan korak, PR se ne otvara; dnevnik
+5. u mjesecu. Preuzme aktivne izvore iz `data/sources.csv` (osim Rijeke, vidi dolje),
+pokrene `build.py`, `popis_izvora.py` i `pytest`, i otvori PR s grane
+`osvjezavanje-podataka`. Ako padne ijedan korak, PR se ne otvara; dnevnik
 preuzimanja tada je u prilogu pokretanja (`dnevnik-preuzimanja`). Novo pokretanje ažurira
 isti PR. Tajne ne trebaju, jer su Sudski registar i SRDI isključeni (`aktivno = ne`).
 
@@ -93,6 +93,17 @@ Pokrenu se kad PR zatvoriš i ponovno otvoriš.
 
 ```powershell
 gh workflow run osvjezavanje.yaml
+```
+
+**Rijeka se osvježava lokalno.** Poslužitelji Rijeke (`data.rijeka.hr`,
+`e-usluge2.rijeka.hr`) ne puštaju GitHub Actions: svaka veza istekne, pa bi samo to trajalo
+oko 45 minuta. Workflow zato preuzima s `--osim ri-proracun,ri-prostori-zakup,ri-eu-projekti`,
+a `build.py` bez tih datoteka zadrži postojeće `web/public/data/gradovi/rijeka/`. Kad Rijeka
+objavi novi proračun (jednom godišnje), osvježi je na svom računalu:
+
+```powershell
+python pipeline/download.py --samo ri-proracun,ri-prostori-zakup,ri-eu-projekti --ponovno
+python pipeline/build.py
 ```
 
 **Izvori koje treba ručno zamijeniti.** Kod 10 izvora izdanje je u imenu datoteke, pa za novo

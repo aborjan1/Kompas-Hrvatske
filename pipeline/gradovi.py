@@ -14,6 +14,9 @@ spajanjem s registrom adresa DGU-a (pipeline/adrese.py).
 Proračun obaju gradova svodi se na istu funkcijsku (COFOG) i ekonomsku klasifikaciju,
 pa se može usporediti po stanovniku.
 
+Ako za Rijeku nema preuzetih datoteka (poslužitelji Rijeke ne puštaju GitHub Actions, pa
+ih mjesečno osvježavanje preskače), postojeći podaci Rijeke ostaju kakvi jesu.
+
 Izlaz: web/public/data/gradovi/ (opis u docs/format-podataka.md).
 Pokretanje: python pipeline/gradovi.py  (ili kao dio build.py)
 """
@@ -202,7 +205,32 @@ IZVORI_GRADOVA = [
 ]
 
 
+RIJEKA_IZVORI = ("ri-proracun", "ri-prostori-zakup", "ri-eu-projekti")
+
+
 # --------------------------------------------------------------------------- pomoćno
+
+
+def rijeka_nedostaje() -> list[str]:
+    """Izvori Rijeke bez ijedne preuzete datoteke u data/raw/ (_metadata.json se ne broji)."""
+    return [
+        sid
+        for sid in RIJEKA_IZVORI
+        if not any(not p.name.startswith("_") for p in (RAW / sid).glob("*"))
+    ]
+
+
+def postojeca_rijeka() -> dict:
+    """Opis Rijeke iz postojećeg gradovi/meta.json, kad se Rijeka ne gradi iznova."""
+    put = CILJ / "meta.json"
+    meta = json.loads(put.read_text(encoding="utf-8")) if put.exists() else {}
+    rijeka = meta.get("gradovi", {}).get("rijeka")
+    if not rijeka or not all((CILJ / "rijeka" / t).exists() for t in rijeka["tablice"]):
+        raise SystemExit(
+            "Nema podataka Rijeke ni u data/raw/ ni u web/public/data/gradovi/ – pokreni: "
+            "python pipeline/download.py --samo " + ",".join(RIJEKA_IZVORI)
+        )
+    return rijeka
 
 
 def _geojson(put) -> gpd.GeoDataFrame:
@@ -600,8 +628,11 @@ def _tocke_adresa(t: pd.DataFrame, svojstva: list[str]) -> dict:
     return _tocke(g, svojstva)
 
 
-def adrese_u_tocke(gc: gpd.GeoDataFrame, pp: pd.DataFrame) -> dict:
-    """Prazni prostori Zagreba i prostori u zakupu Rijeke → točke preko adresa DGU-a."""
+def adrese_u_tocke(gc: gpd.GeoDataFrame, pp: pd.DataFrame, rijeka: bool = True) -> dict:
+    """Prazni prostori Zagreba i prostori u zakupu Rijeke → točke preko adresa DGU-a.
+
+    Uz rijeka=False radi samo Zagreb, a gradovi/rijeka/poslovni-prostori.geojson ostaje.
+    """
     if adrese.dgu_zip() is None:
         print("  Nema adresa DGU – python pipeline/download.py --samo dgu-adrese")
         return {}
@@ -619,6 +650,8 @@ def adrese_u_tocke(gc: gpd.GeoDataFrame, pp: pd.DataFrame) -> dict:
         _tocke_adresa(zg, ["vrsta", "adresa", "povrsina", "cetvrt", "tocnost"]),
     )
     out["zagreb"] = _sazetak_adresa(zg, "Zagreb – prazni prostori")
+    if not rijeka:
+        return out
 
     ri = adrese.geokodiraj(_prostori_rijeka(), a, RIJEKA)
     ri["cijena_eur_m2"] = ri["cijena"]
@@ -946,18 +979,37 @@ def main() -> None:
     gz_izvoz["geometry"] = gz_izvoz.geometry.set_precision(1e-5)
     _spremi("zagreb/gospodarske-zone.geojson", json.loads(gz_izvoz.to_json(drop_id=True)))
     zgrade = zgrade_3d()
-    adr = adrese_u_tocke(gc, pp)
+    nedostaje = rijeka_nedostaje()
+    adr = adrese_u_tocke(gc, pp, rijeka=not nedostaje)
     _spremi(
         "zagreb/eu-projekti.json", {"izvor": "zg-eu-projekti", "projekti": eu_projekti_zagreb()}
     )
     _spremi("zagreb/proracun.json", proracun_zagreb(int(stan[ZAGREB])), uvlaka=2)
 
-    print("  Rijeka")
-    _spremi("rijeka/proracun.json", proracun_rijeka(int(stan[RIJEKA])), uvlaka=2)
-    _spremi("rijeka/poslovni-prostori.json", poslovni_prostori_rijeka(), uvlaka=2)
-    _spremi(
-        "rijeka/eu-projekti.json", {"izvor": "ri-eu-projekti", "projekti": eu_projekti_rijeka()}
-    )
+    if nedostaje:
+        print(
+            f"  Rijeka: nema preuzetih datoteka za {', '.join(nedostaje)} – "
+            "zadržavam postojeće gradovi/rijeka/"
+        )
+        rijeka = postojeca_rijeka()
+    else:
+        print("  Rijeka")
+        _spremi("rijeka/proracun.json", proracun_rijeka(int(stan[RIJEKA])), uvlaka=2)
+        _spremi("rijeka/poslovni-prostori.json", poslovni_prostori_rijeka(), uvlaka=2)
+        _spremi(
+            "rijeka/eu-projekti.json",
+            {"izvor": "ri-eu-projekti", "projekti": eu_projekti_rijeka()},
+        )
+        rijeka = {
+            "sifra": RIJEKA,
+            "naziv": "Rijeka",
+            "podrucja": None,
+            "slojevi": ({"poslovni-prostori": "poslovni-prostori.geojson"} if adr else {}),
+            "tablice": ["proracun.json", "poslovni-prostori.json", "eu-projekti.json"],
+            "adrese": adr.get("rijeka"),
+            "napomena": "Rijeka nema otvorene granice mjesnih odbora; granica grada je "
+            "u jls/08.geojson (šifra 03735).",
+        }
 
     meta = {
         "gradovi": {
@@ -979,16 +1031,7 @@ def main() -> None:
                 "zgrade_3d": zgrade,
                 "adrese": adr.get("zagreb"),
             },
-            "rijeka": {
-                "sifra": RIJEKA,
-                "naziv": "Rijeka",
-                "podrucja": None,
-                "slojevi": ({"poslovni-prostori": "poslovni-prostori.geojson"} if adr else {}),
-                "tablice": ["proracun.json", "poslovni-prostori.json", "eu-projekti.json"],
-                "adrese": adr.get("rijeka"),
-                "napomena": "Rijeka nema otvorene granice mjesnih odbora; granica grada je "
-                "u jls/08.geojson (šifra 03735).",
-            },
+            "rijeka": rijeka,
         },
         "pokazatelji_cetvrti": {
             p: {**d, "godina": _GODINE_CETVRTI[p]} for p, d in POKAZATELJI_CETVRTI.items()
