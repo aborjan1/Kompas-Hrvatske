@@ -14,10 +14,10 @@ dokumentiraju njihovi dijelovi; dogovoreni oblik datoteka između nas opisan je 
 
 | | |
 | --- | --- |
-| Korišteni skupovi podataka | **45** (35 s Portala otvorenih podataka, 10 dopunskih izvora tijela javne vlasti) |
+| Korišteni skupovi podataka | **46** (35 s Portala otvorenih podataka, 11 dopunskih izvora tijela javne vlasti) |
 | Izdavatelji | 11 (DZS, DGU, Porezna uprava, HNB, HBOR, Ministarstvo financija, Ministarstvo regionalnoga razvoja i fondova EU, MPUDT, Narodne novine – EOJN RH, Grad Zagreb, Grad Rijeka) |
 | Pregledani skupovi ukupno | 71 (ostali su pregledani i opisani, ali se ne koriste ili su neispravni na izvoru) |
-| Pokazatelji na karti | **37** na razinama Država, Županija i Grad/općina, u 5 tema (Ljudi, Novac, Porezi, Imovina, Nabava) |
+| Pokazatelji na karti | **38** na razinama Država, Županija i Grad/općina, u 5 tema (Ljudi, Novac, Porezi, Imovina, Nabava) |
 | Područja | Hrvatska, 21 županija, **556 gradova i općina** (svi), 17 gradskih četvrti Zagreba |
 | Gradski prikaz | Zagreb: 13 pokazatelja po četvrtima, 8 slojeva na karti, 3D zgrade; Rijeka: proračun, 1.295 prostora u zakupu na karti |
 | Granice | službene granice Državne geodetske uprave (INSPIRE), pojednostavljene za web |
@@ -85,8 +85,8 @@ flowchart LR
 
 ### 3.1. Korišteni skupovi
 
-Od 45 korištenih skupova 27 je pod [Otvorenom dozvolom](https://data.gov.hr/otvorena-dozvola),
-6 pod CC BY 4.0, a 12 nema navedenu dozvolu¹. Potpun popis svih 75 pregledanih skupova,
+Od 46 korištenih skupova 27 je pod [Otvorenom dozvolom](https://data.gov.hr/otvorena-dozvola),
+6 pod CC BY 4.0, a 13 nema navedenu dozvolu¹. Potpun popis svih 76 pregledanih skupova,
 uključujući one koji se ne koriste i neispravne, je u [izvori-podataka.md](izvori-podataka.md).
 
 **A. Portal otvorenih podataka (data.gov.hr)**
@@ -136,6 +136,7 @@ dopuštaju uz jasno navođenje izvora)
 | --- | --- | --- | --- | --- |
 | [Bruto domaći proizvod za Republiku Hrvatsku, HR_NUTS 2021. – HR NUTS 2 i županije u 2023. (priopćenje NR-2026-2-1)](https://podaci.dzs.hr/media/mmwmg1dv/nr-2026-2-1-bruto-domaći-proizvod-za-republiku-hrvatsku-hr_nuts-2021-hr-nuts-2-i-županije-u-2023.pdf) | Državni zavod za statistiku | nije navedena¹ | 2026-10-27 | BDP (država), bruto dodana vrijednost (županije) |
 | [Procjena stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-3-1)](https://podaci.dzs.hr/media/ae2kgoad/stan-2026-3-1-procjena-stanovništva-republike-hrvatske-u-2025.pdf) | Državni zavod za statistiku | nije navedena¹ | 2026-10-29 | procjena i promjena stanovništva 2021.–2025. |
+| [Prirodno kretanje stanovništva Republike Hrvatske u 2025. (priopćenje STAN-2026-1-1)](https://podaci.dzs.hr/media/1s4avrus/stan-2026-1-1_tablice-hr.xlsx) | Državni zavod za statistiku | nije navedena¹ | 2026-12-10 | prirodni prirast (županije, gradovi i općine) |
 | [Popis operacija – Program Konkurentnost i kohezija 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-PKK-30.9.2026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | nije navedena¹ | 2026-10-28 | EU sredstva 2021.–2027. |
 | [Popis operacija – Integrirani teritorijalni program 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-ITP-30.9.2026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | nije navedena¹ | 2026-10-28 | EU sredstva 2021.–2027. |
 | [Popis operacija – Program Učinkoviti ljudski potencijali 2021.–2027.](https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-u-okviru-PULJP-2021.-2027-final-table_30092026.xlsx) | Ministarstvo regionalnoga razvoja i fondova Europske unije | nije navedena¹ | 2026-10-28 | EU sredstva 2021.–2027. |

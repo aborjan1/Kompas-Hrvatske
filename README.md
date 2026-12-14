@@ -8,7 +8,7 @@ Interaktivna karta Hrvatske koja na jednom mjestu prikazuje gospodarske i javne 
 ## Kako odgovaramo na izazov C
 
 Podaci o gospodarstvu i javnim financijama gradova, općina i županija postoje, ali su
-razbacani po 45 skupova podataka 11 izdavatelja, u različitim formatima i s različitim
+razbacani po 46 skupova podataka 11 izdavatelja, u različitim formatima i s različitim
 nazivima istih mjesta. Kompas ih povezuje po službenim šiframa i prikazuje na jednom mjestu,
 uz izvor i objašnjenje svakog broja.
 
@@ -82,7 +82,7 @@ tests/               testovi obrade i provjera podataka za kartu
 
 ## Izvori podataka
 
-Rješenje koristi 45 skupova: 35 s [Portala otvorenih podataka](https://data.gov.hr) i 10
+Rješenje koristi 46 skupova: 35 s [Portala otvorenih podataka](https://data.gov.hr) i 11
 dopunskih izvora tijela javne vlasti (Ministarstvo financija, Ministarstvo regionalnoga
 razvoja i fondova EU, DZS, registar ugovora EOJN RH). Cijela obrada podataka opisana je u
 [docs/podaci-dokumentacija.md](docs/podaci-dokumentacija.md). Popis s izdavateljem, poveznicom, datumom preuzimanja i dozvolom

@@ -39,7 +39,7 @@ flowchart LR
 
 | Sloj | Tehnologija | Što radi |
 | --- | --- | --- |
-| Izvori | CKAN Action API (data.gov.hr), izravne poveznice, DGU ATOM | 45 korištenih skupova: 35 s Portala, 10 dopunskih izvora tijela javne vlasti |
+| Izvori | CKAN Action API (data.gov.hr), izravne poveznice, DGU ATOM | 46 korištenih skupova: 35 s Portala, 11 dopunskih izvora tijela javne vlasti |
 | Preuzimanje | `pipeline/download.py`, `requests` | čita `data/sources.csv`, za skupove s Portala pita CKAN API (`package_show`), preuzima samo nove datoteke, vodi dnevnik |
 | Obrada | pandas, GeoPandas, python-calamine, pdfplumber, scikit-learn | čitači za XLSX/XLS/CSV/PDF/ZIP/GML, usklađivanje naziva i šifri, prostorni spojevi, geokodiranje, 38 pokazatelja, javna nabava (OCDS) i graf veza, EU pozivi, vremenski nizovi, rangovi, tipologija (k-means), odstupanja od sličnih |
 | Kontrola kvalitete | provjere u `build.py`, pytest (88 testova), ruff, GitHub Actions | obrada staje ako zbrojevi ne odgovaraju izvoru; testovi provjeravaju kod i oblik izlaznih datoteka kod svakog pull requesta |
