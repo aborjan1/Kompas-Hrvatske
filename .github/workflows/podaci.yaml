@@ -4,18 +4,13 @@ name: Podaci
 on:
   push:
     branches: [main]
+  # Na svakom PR-u prema main, bez filtra putanja: provjera "podaci" je obavezna za
+  # spajanje (ruleset na main, #141), pa se mora javiti i na PR-u koji mijenja samo docs.
   pull_request:
-    paths:
-      - "pipeline/**"
-      - "tests/**"
-      - "data/sources.csv"
-      - "web/public/data/**"
-      - "ruff.toml"
-      - "pyproject.toml"
-      - ".github/workflows/podaci.yaml"
+    branches: [main]
 
 jobs:
-  provjera:
+  podaci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
