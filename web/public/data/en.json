@@ -107,7 +107,7 @@
     "inflacija": {
       "naziv": "Inflation (annual, HICP)",
       "objasnjenje": "How much prices rose in a year. For example, 4% means that what cost €100 a year ago now costs €104.",
-      "godina": "2026-09"
+      "godina": "2026-10"
     },
     "saldo_proracuna": {
       "naziv": "General government balance",
@@ -118,7 +118,7 @@
     "javni_dug": {
       "naziv": "General government debt",
       "objasnjenje": "How much the state owes in total through loans and bonds, together with cities, municipalities and public funds.",
-      "godina": "2026-06"
+      "godina": "2026-08"
     },
     "lokalni_prihodi": {
       "naziv": "Local budget revenue",

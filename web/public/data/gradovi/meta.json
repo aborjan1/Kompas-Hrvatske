@@ -214,7 +214,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/gradske-cetvrti-prostorna-jedinica-mjesne-samouprave-za-podrucje-grada-zagreba",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-kapitalna-2023": {
@@ -222,7 +222,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/kapitalna-ulaganja-2023",
       "licenca": "Creative Commons Imenovanje 4.0 međunarodna",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-kapitalna-2024": {
@@ -230,7 +230,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/kapitalna-ulaganja-2024",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-smjestajni-objekti": {
@@ -238,7 +238,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/geoportal-smjestajni-objekti",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-prazni-prostori": {
@@ -246,7 +246,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/prazni-poslovni-prostori",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-stvarno-koristenje": {
@@ -254,7 +254,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/stvarno-koristenje-povrsina-2020",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-brownfield": {
@@ -262,7 +262,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/brownfield-povrsine",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-trznice": {
@@ -270,7 +270,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/geoportal-gradske-trznice",
       "licenca": "Creative Commons Imenovanje 4.0 međunarodna",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-trgovacka-drustva": {
@@ -278,7 +278,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/geoportal-gradska-trgovacka-drustva",
       "licenca": "Creative Commons Imenovanje 4.0 međunarodna",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-planirana-namjena": {
@@ -286,7 +286,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/geoportal-planirana-namjena-2023",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg3d-donji-grad": {
@@ -294,7 +294,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-donji-grad-2022",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg3d-gornji-grad": {
@@ -302,7 +302,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-gornji-grad-2022",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg3d-trnje": {
@@ -310,7 +310,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/zg3d-gradska-cetvrt-trnje-2022",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "dgu-adrese": {
@@ -318,7 +318,7 @@
       "izdavatelj": "Državna geodetska uprava",
       "poveznica": "https://geoportal.dgu.hr/services/atom/INSPIRE_Addresses_(AD).zip",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-29",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-eu-projekti": {
@@ -326,7 +326,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/projekti-europske-unije",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "zg-proracun-2026": {
@@ -334,7 +334,7 @@
       "izdavatelj": "Grad Zagreb",
       "poveznica": "https://data.gov.hr/ckan/dataset/proracun-grada-zagreba-2026",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "ri-proracun": {

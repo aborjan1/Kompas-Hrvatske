@@ -1,6 +1,6 @@
 {
   "verzija_formata": 1,
-  "generirano": "2026-12-10",
+  "generirano": "2026-12-14",
   "probni_podaci": false,
   "probne_granice": false,
   "napomene": [
@@ -312,7 +312,7 @@
       ],
       "izvor": "hnb-bilten",
       "objasnjenje": "Koliko su cijene porasle u godinu dana. Na primjer, 4 % znači da ono što je lani stajalo 100 € sada stoji 104 €.",
-      "godina": "2026-09"
+      "godina": "2026-10"
     },
     "saldo_proracuna": {
       "naziv": "Saldo opće države",
@@ -345,7 +345,7 @@
       ],
       "izvor": "hnb-opca-drzava",
       "objasnjenje": "Koliko država ukupno duguje kroz kredite i obveznice, zajedno s gradovima, općinama i javnim fondovima.",
-      "godina": "2026-06"
+      "godina": "2026-08"
     },
     "lokalni_prihodi": {
       "naziv": "Prihodi lokalnog proračuna",
@@ -667,7 +667,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://podaci.dzs.hr/media/mmwmg1dv/nr-2026-2-1-bruto-domaći-proizvod-za-republiku-hrvatsku-hr_nuts-2021-hr-nuts-2-i-županije-u-2023.pdf",
       "licenca": "Nije navedena (podaci.dzs.hr)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": true
     },
     "dzs-place": {
@@ -675,7 +675,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://data.gov.hr/ckan/dataset/statistika-u-nizu-zaposlenost-i-pla-e",
       "licenca": "Nije navedena (data.gov.hr)",
-      "preuzeto": "2026-10-29",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "dzs-popis2021": {
@@ -683,7 +683,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://data.gov.hr/ckan/dataset/statistika-u-nizu-popis-stanovnistva-kucanstava-i-stanova-2021",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "dzs-prirodno-kretanje": {
@@ -691,7 +691,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://podaci.dzs.hr/media/1s4avrus/stan-2026-1-1_tablice-hr.xlsx",
       "licenca": "Nije navedena (podaci.dzs.hr)",
-      "preuzeto": "2026-12-10",
+      "preuzeto": "2026-12-14",
       "dopunski": true
     },
     "dzs-procjena-stanovnistva": {
@@ -699,7 +699,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://podaci.dzs.hr/media/ae2kgoad/stan-2026-3-1-procjena-stanovništva-republike-hrvatske-u-2025.pdf",
       "licenca": "Nije navedena (podaci.dzs.hr)",
-      "preuzeto": "2026-10-29",
+      "preuzeto": "2026-12-14",
       "dopunski": true
     },
     "dzs-rps": {
@@ -707,7 +707,7 @@
       "izdavatelj": "Državni zavod za statistiku",
       "poveznica": "https://data.gov.hr/ckan/dataset/statistika-u-nizu-registar-poslovnih-subjekata",
       "licenca": "Nije navedena (data.gov.hr)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "eojn-ugovori": {
@@ -715,7 +715,7 @@
       "izdavatelj": "Narodne novine d.d. – Elektronički oglasnik javne nabave RH (objava: Open Contracting Data Registry)",
       "poveznica": "https://data.open-contracting.org/en/publication/80/download?name=full.jsonl.gz",
       "licenca": "Nije navedena (data.open-contracting.org)",
-      "preuzeto": "2026-11-03",
+      "preuzeto": "2026-12-14",
       "dopunski": true
     },
     "eu-2021-2027": {
@@ -730,7 +730,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-PKK-30.9.2026.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-10-28",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         },
         {
@@ -738,7 +738,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-ITP-30.9.2026.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-10-28",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         },
         {
@@ -746,7 +746,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Popis-operacija-u-okviru-PULJP-2021.-2027-final-table_30092026.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-10-28",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         }
       ]
@@ -756,7 +756,7 @@
       "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije ",
       "poveznica": "https://data.gov.hr/ckan/dataset/popis-operacija-financiranih-u-okviru-programa-konkurentnost-i-kohezija-2014-2020",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "eu-pozivi": {
@@ -771,7 +771,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Raspored-planiranih-poziva_PKK_za-objavu-2026-listopad-2026.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-11-03",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         },
         {
@@ -779,7 +779,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Raspored-planiranih-poziva_ITP_za-objavu_2026-listopad-2026.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-11-03",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         },
         {
@@ -787,7 +787,7 @@
           "izdavatelj": "Ministarstvo regionalnoga razvoja i fondova Europske unije",
           "poveznica": "https://eufondovi.gov.hr/wp-content/uploads/2026/10/Godisnji-plan-objave-PDP-a-za-2026_III.-izmjena.xlsx",
           "licenca": "Nije navedena (eufondovi.gov.hr)",
-          "preuzeto": "2026-11-03",
+          "preuzeto": "2026-12-14",
           "dopunski": true
         }
       ]
@@ -804,7 +804,7 @@
           "izdavatelj": "Hrvatska banka za obnovu i razvitak",
           "poveznica": "https://data.gov.hr/ckan/dataset/financijski-instrument-esif-krediti-za-rast-i-razvoj",
           "licenca": "Otvorena dozvola (OD)",
-          "preuzeto": "2026-10-27",
+          "preuzeto": "2026-12-14",
           "dopunski": false
         },
         {
@@ -812,7 +812,7 @@
           "izdavatelj": "Hrvatska banka za obnovu i razvitak",
           "poveznica": "https://data.gov.hr/ckan/dataset/financijski-instrument-esif-krediti-za-energetsku-ucinkovitost",
           "licenca": "Otvorena dozvola (OD)",
-          "preuzeto": "2026-10-27",
+          "preuzeto": "2026-12-14",
           "dopunski": false
         },
         {
@@ -820,7 +820,7 @@
           "izdavatelj": "Hrvatska banka za obnovu i razvitak",
           "poveznica": "https://data.gov.hr/ckan/dataset/financijski-instrument-esif-krediti-za-javnu-rasvjetu",
           "licenca": "Otvorena dozvola (OD)",
-          "preuzeto": "2026-10-27",
+          "preuzeto": "2026-12-14",
           "dopunski": false
         },
         {
@@ -828,7 +828,7 @@
           "izdavatelj": "Hrvatska banka za obnovu i razvitak",
           "poveznica": "https://data.gov.hr/ckan/dataset/financijski-instrument-investicijski-krediti-za-ruralni-razvoj",
           "licenca": "Otvorena dozvola (OD)",
-          "preuzeto": "2026-10-27",
+          "preuzeto": "2026-12-14",
           "dopunski": false
         },
         {
@@ -836,7 +836,7 @@
           "izdavatelj": "Hrvatska banka za obnovu i razvitak",
           "poveznica": "https://data.gov.hr/ckan/dataset/financijski-instrument-obrtna-sredstva-za-ruralni-razvoj",
           "licenca": "Otvorena dozvola (OD)",
-          "preuzeto": "2026-10-27",
+          "preuzeto": "2026-12-14",
           "dopunski": false
         }
       ]
@@ -846,7 +846,7 @@
       "izdavatelj": "Hrvatska narodna banka",
       "poveznica": "https://data.gov.hr/ckan/dataset/bilten-hnb-a",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "hnb-opca-drzava": {
@@ -854,7 +854,7 @@
       "izdavatelj": "Hrvatska narodna banka",
       "poveznica": "https://data.gov.hr/ckan/dataset/op-a-dr-ava",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "mfin-lokalni-proracuni": {
@@ -862,7 +862,7 @@
       "izdavatelj": "Ministarstvo financija",
       "poveznica": "https://mfin.gov.hr/UserDocsImages//dokumenti/o-ministarstvu/lokalna-samouprava/financijski-izvjestaji-jlp-r-s//Lokalci%20FINALI%202019%202024%20EURO.zip",
       "licenca": "Nije navedena (mfin.gov.hr)",
-      "preuzeto": "2026-10-29",
+      "preuzeto": "2026-12-14",
       "dopunski": true
     },
     "pu-kupoprodaje": {
@@ -870,7 +870,7 @@
       "izdavatelj": "Porezna uprava",
       "poveznica": "https://data.gov.hr/ckan/dataset/pregled-broja-kupoprodaja-nekretnina-po-stjecateljima-po-zupanijama-i-ukupno-za-rh-od-2016-2026",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "pu-porez-dohodak": {
@@ -878,7 +878,7 @@
       "izdavatelj": "Porezna uprava",
       "poveznica": "https://data.gov.hr/ckan/dataset/https-porezna-uprava-gov-hr-hr-porez-na-dohodak-4763-4763",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "pu-porezne-stope-jls": {
@@ -886,7 +886,7 @@
       "izdavatelj": "Porezna uprava",
       "poveznica": "https://data.gov.hr/ckan/dataset/https-porezna-uprava-gov-hr-hr-odluke-jls-4009",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-28",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     },
     "granice-upravne-jedinice": {
@@ -894,7 +894,7 @@
       "izdavatelj": "Državna geodetska uprava",
       "poveznica": "https://geoportal.dgu.hr/services/atom/INSPIRE_Administrative_Units_(AU).zip",
       "licenca": "Otvorena dozvola (OD)",
-      "preuzeto": "2026-10-27",
+      "preuzeto": "2026-12-14",
       "dopunski": false
     }
   },
