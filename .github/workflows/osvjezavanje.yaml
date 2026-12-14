@@ -6,8 +6,6 @@ on:
   schedule:
     - cron: "0 5 5 * *" # 5. u mjesecu u 5:00 UTC
   workflow_dispatch:
-  push: # PRIVREMENO za test prije spajanja (#144), ukloniti
-    branches: [feature/osvjezavanje]
 
 permissions:
   contents: write
