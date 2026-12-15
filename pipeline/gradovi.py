@@ -14,8 +14,9 @@ spajanjem s registrom adresa DGU-a (pipeline/adrese.py).
 Proračun obaju gradova svodi se na istu funkcijsku (COFOG) i ekonomsku klasifikaciju,
 pa se može usporediti po stanovniku.
 
-Ako za Rijeku nema preuzetih datoteka (poslužitelji Rijeke ne puštaju GitHub Actions, pa
-ih mjesečno osvježavanje preskače), postojeći podaci Rijeke ostaju kakvi jesu.
+Ako za Rijeku nema nijedne preuzete datoteke (poslužitelji Rijeke ne puštaju GitHub Actions,
+pa ih mjesečno osvježavanje preskače), postojeći podaci Rijeke ostaju kakvi jesu. Ako fali
+samo dio izvora Rijeke, build staje.
 
 Izlaz: web/public/data/gradovi/ (opis u docs/format-podataka.md).
 Pokretanje: python pipeline/gradovi.py  (ili kao dio build.py)
@@ -218,6 +219,24 @@ def rijeka_nedostaje() -> list[str]:
         for sid in RIJEKA_IZVORI
         if not any(not p.name.startswith("_") for p in (RAW / sid).glob("*"))
     ]
+
+
+def gradi_rijeku() -> bool:
+    """True: Rijeka se gradi iz data/raw/. False: nema nijednog izvora Rijeke (mjesečno
+    osvježavanje ih preskače s --osim), pa ostaju postojeći gradovi/rijeka/.
+
+    Ako fali samo dio izvora, build staje: inače bi se svježe preuzeti dio bacio, a stara
+    Rijeka ostala bez upozorenja.
+    """
+    nedostaje = rijeka_nedostaje()
+    if not nedostaje:
+        return True
+    if len(nedostaje) == len(RIJEKA_IZVORI):
+        return False
+    raise SystemExit(
+        f"Rijeka: nema preuzetih datoteka za {', '.join(nedostaje)}, a ostali izvori Rijeke "
+        "postoje. Preuzmi ih: python pipeline/download.py --samo " + ",".join(nedostaje)
+    )
 
 
 def postojeca_rijeka() -> dict:
@@ -932,6 +951,7 @@ def main() -> None:
     if not (RAW / "zg-cetvrti").exists():
         print("  Nema podataka faza 5 i 6 – pokreni: python pipeline/download.py --faza 5,6")
         return
+    rijeka_iz_raw = gradi_rijeku()  # prije Zagreba, da nepotpuna Rijeka zaustavi build odmah
 
     areas = pd.read_csv(KORIJEN / "data" / "areas.csv", dtype=str)
     stan = areas.set_index("sifra")["stanovnistvo_2021"].astype(int)
@@ -979,18 +999,14 @@ def main() -> None:
     gz_izvoz["geometry"] = gz_izvoz.geometry.set_precision(1e-5)
     _spremi("zagreb/gospodarske-zone.geojson", json.loads(gz_izvoz.to_json(drop_id=True)))
     zgrade = zgrade_3d()
-    nedostaje = rijeka_nedostaje()
-    adr = adrese_u_tocke(gc, pp, rijeka=not nedostaje)
+    adr = adrese_u_tocke(gc, pp, rijeka=rijeka_iz_raw)
     _spremi(
         "zagreb/eu-projekti.json", {"izvor": "zg-eu-projekti", "projekti": eu_projekti_zagreb()}
     )
     _spremi("zagreb/proracun.json", proracun_zagreb(int(stan[ZAGREB])), uvlaka=2)
 
-    if nedostaje:
-        print(
-            f"  Rijeka: nema preuzetih datoteka za {', '.join(nedostaje)} – "
-            "zadržavam postojeće gradovi/rijeka/"
-        )
+    if not rijeka_iz_raw:
+        print("  Rijeka: nema preuzetih datoteka (--osim) – zadržavam postojeće gradovi/rijeka/")
         rijeka = postojeca_rijeka()
     else:
         print("  Rijeka")

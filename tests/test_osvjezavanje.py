@@ -69,3 +69,25 @@ def test_postojeca_rijeka_bez_datoteka(tmp_path, monkeypatch):
     (tmp_path / "rijeka").mkdir()
     (tmp_path / "rijeka" / "proracun.json").write_text("{}", encoding="utf-8")
     assert gradovi.postojeca_rijeka()["sifra"] == gradovi.RIJEKA
+
+
+def test_gradi_rijeku_sve_ili_nista(tmp_path, monkeypatch):
+    monkeypatch.setattr(gradovi, "RAW", tmp_path)
+    assert gradovi.gradi_rijeku() is False  # nema nijednog izvora: zadrži staru Rijeku
+
+    (tmp_path / "ri-proracun").mkdir()
+    (tmp_path / "ri-proracun" / "proracun.xlsx").write_bytes(b"x")
+    with pytest.raises(SystemExit, match="ri-prostori-zakup,ri-eu-projekti"):
+        gradovi.gradi_rijeku()  # samo dio: stani, ne bacaj svježi proračun
+
+    for sid in gradovi.RIJEKA_IZVORI:
+        (tmp_path / sid).mkdir(exist_ok=True)
+        (tmp_path / sid / "podaci.csv").write_text("a\n1\n", encoding="utf-8")
+    assert gradovi.gradi_rijeku() is True
+
+
+def test_sources_csv_s_lf_krajevima_redaka(tmp_path, monkeypatch):
+    izvori = tmp_path / "sources.csv"
+    monkeypatch.setattr(download, "SOURCES", izvori)
+    assert download.spremi_izvore(["id", "naziv"], [{"id": "a", "naziv": "b"}])
+    assert izvori.read_bytes() == b"id,naziv\na,b\n"

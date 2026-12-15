@@ -106,6 +106,20 @@ python pipeline/download.py --samo ri-proracun,ri-prostori-zakup,ri-eu-projekti 
 python pipeline/build.py
 ```
 
+`build.py` gradi cijeli `web/public/data` iz tvog lokalnog `data/raw/`. Ako je on stariji od
+zadnjeg mjesečnog PR-a, ostali izvori bi se vratili unatrag. Zato ili prvo preuzmi sve iznova
+(`python pipeline/download.py --ponovno`, oko 1 GB), ili commitaj samo Rijeku: mapu
+`gradovi/rijeka/`, a iz `gradovi/meta.json` samo dio `"rijeka"` (`git add -p` pita za svaki
+dio datoteke posebno):
+
+```powershell
+git add web/public/data/gradovi/rijeka
+git add -p web/public/data/gradovi/meta.json
+```
+
+Ako za Rijeku fali samo dio izvora (npr. jedan nije preuzet), `build.py` staje s porukom
+koji izvor preuzeti. Postojeći podaci Rijeke ostaju samo kad ne postoji nijedan od tri izvora.
+
 **Izvori koje treba ručno zamijeniti.** Kod 10 izvora izdanje je u imenu datoteke, pa za novo
 izdanje treba zamijeniti poveznicu u `data/sources.csv`:
 

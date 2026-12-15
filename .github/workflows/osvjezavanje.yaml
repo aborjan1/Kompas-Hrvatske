@@ -1,5 +1,6 @@
-# Jednom mjesečno preuzima sve izvore iznova, gradi podatke za kartu i otvara (ili ažurira)
-# PR s grane osvjezavanje-podataka. Upute: docs/pokretanje.md, „Mjesečno osvježavanje”.
+# Jednom mjesečno preuzima sve izvore iznova osim Rijeke (osvježava se lokalno), gradi podatke
+# za kartu i otvara (ili ažurira) PR s grane osvjezavanje-podataka.
+# Upute: docs/pokretanje.md, „Mjesečno osvježavanje”.
 name: Osvježavanje podataka
 
 on:
@@ -75,7 +76,7 @@ jobs:
             docs/izvori-podataka.md
           body: |
             Automatsko mjesečno osvježavanje (`.github/workflows/osvjezavanje.yaml`).
-            Preuzeti su svi aktivni izvori iz `data/sources.csv`, zatim su pokrenuti
+            Preuzeti su svi aktivni izvori iz `data/sources.csv` osim Rijeke (osvježava se lokalno), zatim su pokrenuti
             `build.py`, `popis_izvora.py` i `pytest`, i sve je prošlo.
 
             **Provjere se pokreću kad PR zatvoriš i ponovno otvoriš.** PR koji otvori

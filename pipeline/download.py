@@ -80,7 +80,8 @@ def spremi_izvore(stupci: list[str], redovi: list[dict]) -> bool:
     with tempfile.NamedTemporaryFile(
         "w", encoding="utf-8", newline="", dir=SOURCES.parent, delete=False, suffix=".tmp"
     ) as f:
-        pisac = csv.DictWriter(f, fieldnames=stupci)
+        # \n i na Windowsu i na runneru, da se u diffu vide samo stvarno promijenjeni retci
+        pisac = csv.DictWriter(f, fieldnames=stupci, lineterminator="\n")
         pisac.writeheader()
         pisac.writerows(redovi)
     privremena = Path(f.name)
@@ -352,7 +353,7 @@ def main() -> int:
     if not spremi_izvore(stupci, redovi):
         rezerva = SOURCES.with_name("sources.novi.csv")
         with rezerva.open("w", encoding="utf-8", newline="") as f:
-            pisac = csv.DictWriter(f, fieldnames=stupci)
+            pisac = csv.DictWriter(f, fieldnames=stupci, lineterminator="\n")
             pisac.writeheader()
             pisac.writerows(redovi)
         print(f"sources.csv je i dalje zaključan. Promjene su u {rezerva.relative_to(KORIJEN)}:")
