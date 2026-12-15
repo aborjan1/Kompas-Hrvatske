@@ -1,7 +1,8 @@
 """„Što je neobično ovdje” (pipeline/uvidi.py) na izmišljenim podacima."""
 
 import pytest
-from uvidi import PRAG, izracunaj, provjeri
+
+from pipeline.uvidi import PRAG, izracunaj, provjeri
 
 
 def podrucje(tip, ulaganja, udio_pomoci, dohodak=8000.0):

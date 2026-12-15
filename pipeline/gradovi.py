@@ -24,15 +24,15 @@ import json
 import re
 import sys
 import zipfile
-from datetime import UTC, datetime
 
-import adrese
 import geopandas as gpd
 import pandas as pd
 import shapely
-from citaci import RAW, TECAJ_HRK, broj, excel, nadji
-from izvoz import IZLAZ, KORIJEN, dodaj_rang
-from nazivi import kljuc
+
+from pipeline import adrese
+from pipeline.citaci import RAW, TECAJ_HRK, broj, excel, nadji
+from pipeline.izvoz import IZLAZ, KORIJEN, dodaj_rang
+from pipeline.nazivi import kljuc
 
 CILJ = IZLAZ / "gradovi"
 HTRS = 3765  # HTRS96/TM, metrički sustav za površine
@@ -555,7 +555,7 @@ MIN_ZGRADA_M2 = 10  # manji dijelovi (nadstrešnice, šupe) samo povećavaju dat
 MIN_VISINA_M = 2
 
 
-def zgrade_3d(sada: str) -> dict:
+def zgrade_3d() -> dict:
     """ZG3D (LoD 2.2) → tlocrti s visinom za 3D prikaz (MapLibre fill-extrusion).
 
     Svaki zapis je dio zgrade s najnižom i najvišom kotom (Z_Min, Z_Max); visina dijela je
@@ -894,9 +894,8 @@ def provjere(t: pd.DataFrame, kap: gpd.GeoDataFrame, kap_ukupno: dict) -> None:
         raise SystemExit("Provjere gradova nisu prošle:\n  " + "\n  ".join(greske))
 
 
-def main(sada: str | None = None) -> None:
+def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sada = sada or datetime.now(UTC).isoformat(timespec="seconds")
     if not (RAW / "zg-cetvrti").exists():
         print("  Nema podataka faza 5 i 6 – pokreni: python pipeline/download.py --faza 5,6")
         return
@@ -930,7 +929,7 @@ def main(sada: str | None = None) -> None:
     g = gc[["sifra", "naziv", "geometry"]].copy()
     g["geometry"] = g.geometry.simplify(0.00005).set_precision(1e-5)
     _spremi("zagreb/cetvrti.geojson", json.loads(g.to_json(drop_id=True)))
-    _spremi("zagreb/cetvrti.json", {"generirano": sada, "podrucja": podrucja}, uvlaka=2)
+    _spremi("zagreb/cetvrti.json", {"podrucja": podrucja}, uvlaka=2)
 
     kap["iznos"] = pd.to_numeric(kap["iznos"])
     _spremi(
@@ -946,7 +945,7 @@ def main(sada: str | None = None) -> None:
     gz_izvoz = gz.drop(columns=["kljuc_namjene"]).copy()
     gz_izvoz["geometry"] = gz_izvoz.geometry.set_precision(1e-5)
     _spremi("zagreb/gospodarske-zone.geojson", json.loads(gz_izvoz.to_json(drop_id=True)))
-    zgrade = zgrade_3d(sada)
+    zgrade = zgrade_3d()
     adr = adrese_u_tocke(gc, pp)
     _spremi(
         "zagreb/eu-projekti.json", {"izvor": "zg-eu-projekti", "projekti": eu_projekti_zagreb()}
@@ -961,7 +960,6 @@ def main(sada: str | None = None) -> None:
     )
 
     meta = {
-        "generirano": sada,
         "gradovi": {
             "zagreb": {
                 "sifra": ZAGREB,

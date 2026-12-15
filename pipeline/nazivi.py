@@ -11,7 +11,7 @@ import difflib
 import re
 import unicodedata
 
-from zupanije import ZUPANIJE
+from pipeline.zupanije import ZUPANIJE
 
 _RIMSKI = re.compile(r"^(?=[IVXL]+\s)[IVXL]+\s+")
 _BROJ = re.compile(r"^\d{1,2}\s*[-–.]\s*")

@@ -10,10 +10,11 @@ Proračunski nizovi (Novac) i dalje su u proracuni.json; ovdje su samo ostale te
 
 from __future__ import annotations
 
-import citaci
 import pandas as pd
-from nazivi import uskladi
-from pokazatelji import NABAVA_NEPOTPUNO
+
+from pipeline import citaci
+from pipeline.nazivi import uskladi
+from pipeline.pokazatelji import NABAVA_NEPOTPUNO
 
 _PO_ST_EUR = {"mnozitelj": 1, "jedinica": "EUR po stanovniku"}
 _NA_1000 = {"mnozitelj": 1000, "jedinica": "na 1.000 stanovnika"}

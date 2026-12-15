@@ -171,8 +171,9 @@ def test_eu_projekti_u_gradu_ili_opcini_iz_izvora():
     izvora, i točka leži u tom gradu ili općini (build.py, eu_jls_po_mjestu). Sama provjera
     „točka je u poligonu” nije dovoljna, jer bi prošla i kad se grad ili općina računa iz točke.
     """
-    from nazivi import kljuc, uskladi
     from shapely.geometry import Point, shape
+
+    from pipeline.nazivi import kljuc, uskladi
 
     poligoni, nazivi = {}, {}
     for p in sorted((PODACI / "jls").glob("*.geojson")):

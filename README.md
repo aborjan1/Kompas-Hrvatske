@@ -56,7 +56,7 @@ Obrada podataka (potreban Python 3.12):
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r pipeline/requirements.txt
+pip install -e ".[dev]"
 
 python pipeline/download.py   # preuzima sve potrebne izvore u data/raw/ (oko 1 GB)
 python pipeline/build.py      # obrada → web/public/data/ (1–2 minute, s provjerama)

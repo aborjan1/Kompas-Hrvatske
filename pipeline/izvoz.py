@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-from pokazatelji import POKAZATELJI
+from pipeline.pokazatelji import POKAZATELJI
 
 KORIJEN = Path(__file__).resolve().parent.parent
 IZLAZ = KORIJEN / "web" / "public" / "data"

@@ -32,10 +32,10 @@ import json
 import re
 from collections import defaultdict
 
-import citaci
 import pandas as pd
-import postavke
-from nazivi import kljuc, sifra_zupanije, uskladi
+
+from pipeline import citaci, postavke
+from pipeline.nazivi import kljuc, sifra_zupanije, uskladi
 
 KUNA_PO_EURU = 7.5345
 PRVA, ZADNJA = postavke.NABAVA_PRVA, postavke.NABAVA_ZADNJA

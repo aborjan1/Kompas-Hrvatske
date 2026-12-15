@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-import postavke
+from pipeline import postavke
 
 TEME = {
     "ljudi": "People",

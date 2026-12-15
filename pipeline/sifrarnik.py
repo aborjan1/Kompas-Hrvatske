@@ -18,14 +18,12 @@ Pokretanje:  python pipeline/sifrarnik.py
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from citaci import KORIJEN, nadji, popis_kontingenti  # noqa: E402
-from nazivi import kljuc, sifra_zupanije, uskladi  # noqa: E402
-from zupanije import ZUPANIJE  # noqa: E402
+from pipeline.citaci import KORIJEN, nadji, popis_kontingenti
+from pipeline.nazivi import kljuc, sifra_zupanije, uskladi
+from pipeline.zupanije import ZUPANIJE
 
 IZLAZ = KORIJEN / "data" / "areas.csv"
 
@@ -36,7 +34,7 @@ def dgu_sifre(sp: pd.DataFrame) -> pd.Series:
     DGU nazivi su ponekad duži ("Kaštelir-Labinci - Castelliere-S. Domenica"), pa se
     spajaju istom funkcijom kao i podaci Porezne uprave (nazivi.uskladi).
     """
-    from granice import dgu_zip, ucitaj_au
+    from pipeline.granice import dgu_zip, ucitaj_au
 
     if dgu_zip() is None:
         print("  UPOZORENJE: nema DGU granica – šifre gradova i općina su PRIVREMENE")

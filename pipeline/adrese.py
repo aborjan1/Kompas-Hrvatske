@@ -21,9 +21,10 @@ from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
-from citaci import RAW
-from izvoz import IZLAZ
-from nazivi import kljuc
+
+from pipeline.citaci import RAW
+from pipeline.izvoz import IZLAZ
+from pipeline.nazivi import kljuc
 
 MAPA = RAW / "dgu-adrese"
 PREDMEMORIJA = MAPA / "_adrese_gradovi.csv"

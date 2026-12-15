@@ -19,3 +19,6 @@ data/sources.novi.csv
 .idea/
 .DS_Store
 Thumbs.db
+
+# pip install -e . (pyproject.toml)
+*.egg-info/
