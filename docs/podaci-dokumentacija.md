@@ -526,8 +526,9 @@ python -m pytest              # 88 testova
 ```
 
 Korisne opcije: `download.py --samo <id>` (jedan skup), `--ponovno` (ponovno preuzimanje),
-`--popis` (samo ispis), `--faza 1,2` (po fazama). Novi izvor dodaje se retkom u
-`data/sources.csv`; novi pokazatelj u `pipeline/pokazatelji.py`.
+`--popis` (samo ispis), `--faza 1,2` (po fazama), `--osim <id>` (svi osim navedenih; mjesečno
+osvježavanje tako preskače Rijeku, a `gradovi.py` tada zadrži postojeće podatke Rijeke).
+Novi izvor dodaje se retkom u `data/sources.csv`; novi pokazatelj u `pipeline/pokazatelji.py`.
 
 ## 11. Pregled obavljenog posla
 

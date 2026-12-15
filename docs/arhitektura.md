@@ -149,9 +149,9 @@ Rješenje je napravljeno tako da se uz razumne prilagodbe uključi u postojeće 
    podataka: povezani pokazatelji svih županija, gradova i općina sa šiframa, pa se mogu
    objaviti natrag na Portal i koristiti u drugim aplikacijama bez ponavljanja obrade.
 2. **Automatsko osvježavanje.** `download.py` za svaki skup čita metapodatke s Portala i
-   prepoznaje premještene skupove. Zakazani GitHub Actions posao (npr. mjesečno) može
-   pokrenuti preuzimanje i obradu, a provjere spriječe objavu ako se izvor promijeni na
-   neočekivan način.
+   prepoznaje premještene skupove. Zakazani GitHub Actions posao (`osvjezavanje.yaml`)
+   jednom mjesečno pokreće preuzimanje i obradu i otvara PR s novim podacima, a provjere
+   spriječe PR ako se izvor promijeni na neočekivan način.
 3. **Ugradnja u stranice gradova, općina i ministarstava.** Svaki pogled ima stalnu
    poveznicu, pa grad može na svojoj stranici povezati ili ugraditi (iframe) svoj profil.
 4. **Zamjena izvora boljim sučeljima.** Kad izdavatelj objavi isti podatak preko API-ja
@@ -205,7 +205,7 @@ Rješenje je napravljeno tako da se uz razumne prilagodbe uključi u postojeće 
 
 | Ograničenje danas | Daljnji razvoj |
 | --- | --- |
-| Osvježavanje se pokreće ručno | zakazani GitHub Actions posao i obavijest kad se izvor promijeni |
+| Osvježavanje se pokreće samo jednom mjesečno (`osvjezavanje.yaml`); 10 izvora s izdanjem u imenu datoteke treba ručno zamijeniti u `sources.csv`, a Rijeka se osvježava lokalno jer njeni poslužitelji ne puštaju GitHub Actions | provjera novih izdanja na stranicama izdavatelja i obavijest kad se izvor promijeni |
 | Pokazatelji gradova i općina ograničeni su na ono što izdavatelji objavljuju po JLS (npr. plaće i nezaposlenost samo po županijama) | novi izvori kad budu objavljeni (DZS po gradovima, HZZ po JLS) |
 | Vremenski nizovi samo za proračune | nizovi za sve pokazatelje i usporedba kroz godine na karti |
 | Gradski prikaz samo za Zagreb i Rijeku | isti obrazac za ostale gradove koji objavljuju podatke po četvrtima |

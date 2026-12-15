@@ -77,6 +77,81 @@ Svaki push na granu `main` automatski builda aplikaciju i objavljuje je na
 na objavljenoj stranici čita se iz GitHub tajne `VITE_MAPBOX_TOKEN` i ograničen je na tu
 adresu. Uz to se pri svakom pushu pokreću provjere podataka (`.github/workflows/podaci.yaml`).
 
+## Mjesečno osvježavanje
+
+Workflow „Osvježavanje podataka” (`.github/workflows/osvjezavanje.yaml`) pokreće se sam
+5. u mjesecu. Preuzme aktivne izvore iz `data/sources.csv` (osim Rijeke, vidi dolje),
+pokrene `build.py`, `popis_izvora.py` i `pytest`, i otvori PR s grane
+`osvjezavanje-podataka`. Ako padne ijedan korak, PR se ne otvara; dnevnik
+preuzimanja tada je u prilogu pokretanja (`dnevnik-preuzimanja`). Novo pokretanje ažurira
+isti PR. Tajne ne trebaju, jer su Sudski registar i SRDI isključeni (`aktivno = ne`).
+
+Provjere (`Podaci`, `Web`) se na tom PR-u ne pokreću same, jer PR otvara GitHub Actions.
+Pokrenu se kad PR zatvoriš i ponovno otvoriš.
+
+**Ručno pokretanje:** Actions → „Osvježavanje podataka” → Run workflow, ili:
+
+```powershell
+gh workflow run osvjezavanje.yaml
+```
+
+**Rijeka se osvježava lokalno.** Poslužitelji Rijeke (`data.rijeka.hr`,
+`e-usluge2.rijeka.hr`) ne puštaju GitHub Actions: svaka veza istekne, pa bi samo to trajalo
+oko 45 minuta. Workflow zato preuzima s `--osim ri-proracun,ri-prostori-zakup,ri-eu-projekti`,
+a `build.py` bez tih datoteka zadrži postojeće `web/public/data/gradovi/rijeka/`. Kad Rijeka
+objavi novi proračun (jednom godišnje), osvježi je na svom računalu:
+
+```powershell
+python pipeline/download.py --samo ri-proracun,ri-prostori-zakup,ri-eu-projekti --ponovno
+python pipeline/build.py
+```
+
+`build.py` gradi cijeli `web/public/data` iz tvog lokalnog `data/raw/`. Ako je on stariji od
+zadnjeg mjesečnog PR-a, ostali izvori bi se vratili unatrag. Zato ili prvo preuzmi sve iznova
+(`python pipeline/download.py --ponovno`, oko 1 GB), ili commitaj samo Rijeku: mapu
+`gradovi/rijeka/`, a iz `gradovi/meta.json` samo dio `"rijeka"` (`git add -p` pita za svaki
+dio datoteke posebno):
+
+```powershell
+git add web/public/data/gradovi/rijeka
+git add -p web/public/data/gradovi/meta.json
+```
+
+Ako za Rijeku fali samo dio izvora (npr. jedan nije preuzet), `build.py` staje s porukom
+koji izvor preuzeti. Postojeći podaci Rijeke ostaju samo kad ne postoji nijedan od tri izvora.
+
+**Izvori koje treba ručno zamijeniti.** Kod 10 izvora izdanje je u imenu datoteke, pa za novo
+izdanje treba zamijeniti poveznicu u `data/sources.csv`:
+
+| Kada | Izvori |
+| --- | --- |
+| tromjesečno | `eu-pkk-2021-2027`, `eu-itp-2021-2027`, `eu-uljp-2021-2027` |
+| kod izmjene plana poziva | `eu-pozivi-pkk-2026`, `eu-pozivi-itp-2026`, `eu-pozivi-uljp-2026` |
+| godišnje | `dzs-bdp-regije`, `dzs-procjena-stanovnistva`, `dzs-prirodno-kretanje` (priopćenja DZS-a), `mfin-lokalni-proracuni` (ZIP) |
+
+Skupovi Zagreba s godinom u id-u (`zg-proracun-2026`, `zg-kapitalna-2024`) za novu godinu
+trebaju novi redak.
+
+**Isključen posao.** GitHub u javnom repozitoriju isključi zakazani posao nakon 60 dana bez
+aktivnosti u repozitoriju. Provjera:
+
+```powershell
+gh workflow list --all
+```
+
+Ako uz „Osvježavanje podataka” piše `disabled_inactivity`, uključi ga u Actions →
+„Osvježavanje podataka” → „Enable workflow”, ili:
+
+```powershell
+gh workflow enable osvjezavanje.yaml
+```
+
+**Obavijest o padu.** E-mail o padu zakazanog posla dobiva onaj tko je zadnji mijenjao
+`cron` u `osvjezavanje.yaml`.
+
+Da bi workflow mogao otvoriti PR, vlasnik repozitorija jednom uključi Settings → Actions →
+General → Workflow permissions → „Allow GitHub Actions to create and approve pull requests”.
+
 ## Česti problemi
 
 | Poruka ili simptom | Uzrok i rješenje |

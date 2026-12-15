@@ -17,6 +17,7 @@ Primjeri (iz korijena repozitorija, s uključenim .venv):
     python pipeline/download.py --samo dzs-bdp,dzs-place --ponovno
     python pipeline/download.py --popis              # samo ispiše što bi preuzeo
     python pipeline/download.py --faza 1,2,3         # samo kostur, Država i Županija
+    python pipeline/download.py --osim ri-proracun   # svi aktivni osim navedenih
 
 Faze (stupac `faza`): 1 Kostur, 2 Država, 3 Županija, 4 Grad, 5 Zagreb, 6 Rijeka.
 """
@@ -79,7 +80,8 @@ def spremi_izvore(stupci: list[str], redovi: list[dict]) -> bool:
     with tempfile.NamedTemporaryFile(
         "w", encoding="utf-8", newline="", dir=SOURCES.parent, delete=False, suffix=".tmp"
     ) as f:
-        pisac = csv.DictWriter(f, fieldnames=stupci)
+        # \n i na Windowsu i na runneru, da se u diffu vide samo stvarno promijenjeni retci
+        pisac = csv.DictWriter(f, fieldnames=stupci, lineterminator="\n")
         pisac.writeheader()
         pisac.writerows(redovi)
     privremena = Path(f.name)
@@ -300,6 +302,7 @@ def main() -> int:
     p.add_argument("--popis", action="store_true", help="samo ispiši skupove, ne preuzimaj")
     p.add_argument("--api", default=API, help="adresa CKAN API-ja")
     p.add_argument("--faza", help="brojevi faza odvojeni zarezom, npr. 1,2,3")
+    p.add_argument("--osim", help="id-jevi skupova koje treba preskočiti, odvojeni zarezom")
     a = p.parse_args()
 
     stupci, redovi = ucitaj_izvore()
@@ -318,6 +321,14 @@ def main() -> int:
             print(f"Nepoznati id u --samo: {', '.join(sorted(nepoznati))}")
             return 2
         odabrani = [r for r in redovi if r["id"] in trazeni and preuzimljiv(r)]
+    if a.osim:
+        izostavljeni = {s.strip() for s in a.osim.split(",")}
+        nepoznati = izostavljeni - {r["id"] for r in redovi}
+        if nepoznati:
+            print(f"Nepoznati id u --osim: {', '.join(sorted(nepoznati))}")
+            return 2
+        odabrani = [r for r in odabrani if r["id"] not in izostavljeni]
+        print(f"Preskačem (--osim): {', '.join(sorted(izostavljeni))}")
 
     if a.popis:
         for r in odabrani:
@@ -342,7 +353,7 @@ def main() -> int:
     if not spremi_izvore(stupci, redovi):
         rezerva = SOURCES.with_name("sources.novi.csv")
         with rezerva.open("w", encoding="utf-8", newline="") as f:
-            pisac = csv.DictWriter(f, fieldnames=stupci)
+            pisac = csv.DictWriter(f, fieldnames=stupci, lineterminator="\n")
             pisac.writeheader()
             pisac.writerows(redovi)
         print(f"sources.csv je i dalje zaključan. Promjene su u {rezerva.relative_to(KORIJEN)}:")
