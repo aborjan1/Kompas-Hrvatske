@@ -16,7 +16,7 @@ uz izvor i objašnjenje svakog broja.
 | --- | --- |
 | Smanjenje vremena i troška pronalaženja i obrade informacija | Proračun jedne općine po namjeni do sada je značio preuzimanje arhive Ministarstva financija, traženje datoteke županije i lista općine; usporedba sa sličnima i s dohotkom stanovnika još i spajanje s tablicama Porezne uprave i DZS-a. U Kompasu je to nekoliko klikova, za svih 556 gradova i općina. |
 | Povezivanje lokalnih, prostornih, gospodarskih i administrativnih podataka | Proračuni (MFIN), porezi i dohodak (Porezna uprava), stanovništvo i gospodarstvo (DZS), EU projekti i planirani EU pozivi (MRRFEU), javna nabava (registar ugovora EOJN RH), krediti (HBOR), javne financije (HNB) i službene granice (DGU) spojeni po šiframa županija i gradova, prostorno i preko adresa. |
-| Razvoj analitičkih alata i stvaranje nove vrijednosti | Rangovi, usporedbe sa sličnima, grafovi proračuna kroz godine i **tipologija gradova i općina strojnim učenjem** (k-means), **graf veza u javnoj nabavi** (25.840 ugovora gradova, općina i županija 2018.–2023.: koji dobavljači rade za koji grad i za koga još), **EU pozivi za svaku općinu** uz usporedbu sa sličnima i **„Što je neobično ovdje”** (po čemu grad ili općina najviše odstupa od sličnih, robusnom statistikom unutar tipa): informacije koje ne postoje ni u jednom izvornom skupu. |
+| Razvoj analitičkih alata i stvaranje nove vrijednosti | Rangovi, usporedbe sa sličnima, grafovi proračuna kroz godine i **tipologija gradova i općina strojnim učenjem** (k-means), **graf veza u javnoj nabavi** (javna nabava iz 25.840 ugovora gradova, općina i županija 2018.–2023., graf veza za zadnjih pet godina: koji dobavljači rade za koji grad i za koga još), **EU pozivi za svaku općinu** uz usporedbu sa sličnima i **„Što je neobično ovdje”** (po čemu grad ili općina najviše odstupa od sličnih, robusnom statistikom unutar tipa): informacije koje ne postoje ni u jednom izvornom skupu. |
 | Poboljšanje postojećih dobara i usluga | Isti otvoreni podaci s Portala, ali povezani, objašnjeni jednostavnim riječima i s navedenim izvorom; izlazne datoteke su gotov izvedeni skup podataka za ponovnu uporabu. |
 | Snižavanje operativnih troškova i administrativnog opterećenja | Gradovi, županije i ministarstva dobivaju usporedbu s drugima bez ručnog prikupljanja podataka. Statička arhitektura bez poslužitelja znači gotovo nulti trošak rada. |
 | Povećanje produktivnosti u javnom sektoru i gospodarstvu | Analitičari, novinari, poduzetnici i investitori dobivaju profil bilo kojeg mjesta (dohodak, porezi, proračun, EU novac) za nekoliko sekundi, s poveznicom koja se može poslati, **na hrvatskom ili engleskom** (prekidač HR / EN), pa ga mogu koristiti i strani ulagači i EU partneri. |
@@ -86,8 +86,8 @@ Rješenje koristi 46 skupova: 35 s [Portala otvorenih podataka](https://data.gov
 dopunskih izvora tijela javne vlasti (Ministarstvo financija, Ministarstvo regionalnoga
 razvoja i fondova EU, DZS, registar ugovora EOJN RH). Obrada preuzme oko 1 GB izvornih
 podataka, poveže ih po šiframa i nazivima, izračuna 38 pokazatelja, tipologiju gradova i
-općina strojnim učenjem (k-means) i graf veza iz 25.840 ugovora javne nabave, i sve provjeri
-prije objave. Cijela obrada podataka opisana je u
+općina strojnim učenjem (k-means) i javnu nabavu iz 25.840 ugovora (2018.–2023.) s grafom
+veza za zadnjih pet godina, i sve provjeri prije objave. Cijela obrada podataka opisana je u
 [docs/podaci-dokumentacija.md](docs/podaci-dokumentacija.md). Popis s izdavateljem, poveznicom, datumom preuzimanja i dozvolom
 za svaki skup je u [docs/izvori-podataka.md](docs/izvori-podataka.md) (nastaje iz
 [data/sources.csv](data/sources.csv)). Isti podaci su u `web/public/data/meta.json`, pa ih

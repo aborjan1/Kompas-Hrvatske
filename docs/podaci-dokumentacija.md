@@ -16,7 +16,7 @@ dokumentiraju njihovi dijelovi; dogovoreni oblik datoteka između nas opisan je 
 | --- | --- |
 | Korišteni skupovi podataka | **46** (35 s Portala otvorenih podataka, 11 dopunskih izvora tijela javne vlasti) |
 | Izdavatelji | 11 (DZS, DGU, Porezna uprava, HNB, HBOR, Ministarstvo financija, Ministarstvo regionalnoga razvoja i fondova EU, MPUDT, Narodne novine – EOJN RH, Grad Zagreb, Grad Rijeka) |
-| Pregledani skupovi ukupno | 71 (ostali su pregledani i opisani, ali se ne koriste ili su neispravni na izvoru) |
+| Pregledani skupovi ukupno | 76 (ostali su pregledani i opisani, ali se ne koriste ili su neispravni na izvoru) |
 | Pokazatelji na karti | **38** na razinama Država, Županija i Grad/općina, u 5 tema (Ljudi, Novac, Porezi, Imovina, Nabava) |
 | Područja | Hrvatska, 21 županija, **556 gradova i općina** (svi), 17 gradskih četvrti Zagreba |
 | Gradski prikaz | Zagreb: 13 pokazatelja po četvrtima, 8 slojeva na karti, 3D zgrade; Rijeka: proračun, 1.295 prostora u zakupu na karti |
