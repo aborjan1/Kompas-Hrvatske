@@ -218,7 +218,8 @@ def uskladi_po_zupanijama(izvor: pd.DataFrame, cilj: pd.DataFrame) -> pd.Series:
     novi = izvor["kljuc"].copy()
     for z, grupa in izvor.groupby("zupanija"):
         mapa = uskladi(list(grupa["kljuc"]), list(cilj.loc[cilj.zupanija == z, "kljuc"]))
-        novi.loc[grupa.index] = grupa["kljuc"].map(mapa).fillna(grupa["kljuc"])
+        # bez fillna: kad se u županiji ništa ne spoji, map() daje float NaN (Pandas4Warning)
+        novi.loc[grupa.index] = grupa["kljuc"].map(lambda k, m=mapa: m.get(k, k))
     return novi
 
 
