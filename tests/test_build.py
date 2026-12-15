@@ -1,5 +1,6 @@
 """Funkcije iz build.py na malim tablicama, s podmetnutim čitačima (bez data/raw)."""
 
+import csv
 import json
 from pathlib import Path
 
@@ -160,7 +161,12 @@ def test_meta_izvori_i_najnovije_preuzeto():
     assert izvori["dzs-popis2021"]["dopunski"] is False  # s Portala
     assert izvori["granice-upravne-jedinice"]["poveznica"]
     hbor = izvori["hbor-esif"]
-    assert len(hbor["dijelovi"]) == 5 and hbor["poveznica"] == hbor["dijelovi"][0]["poveznica"]
+    # koliko je dijelova, odlučuju ZBIRNI_IZVORI i sources.csv, ne test
+    with (build.KORIJEN / "data" / "sources.csv").open(encoding="utf-8-sig", newline="") as f:
+        u_csv = {r["id"] for r in csv.DictReader(f)}
+    ocekivani = [d for d in build.ZBIRNI_IZVORI["hbor-esif"]["dijelovi"] if d in u_csv]
+    assert len(hbor["dijelovi"]) == len(ocekivani) > 0
+    assert hbor["poveznica"] == hbor["dijelovi"][0]["poveznica"]
     assert "natural-earth-admin1" in build.meta_izvori(set(), dgu=False)
 
     assert (

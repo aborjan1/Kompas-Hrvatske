@@ -44,7 +44,7 @@ def test_prijevodi_izracunaj_daje_en_json():
     )  # fmt: skip
     prijevodi.provjeri(en, meta)
     spremljeno = {k: v for k, v in ucitaj("en.json").items() if k != "generirano"}
-    assert en == spremljeno
+    assert en == spremljeno, "en.json nije osvježen: python pipeline/build.py"
 
 
 def test_prijevodi_zaustave_build_bez_prijevoda():
